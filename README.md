@@ -3,7 +3,7 @@
 <table>
 <tr>
 <td align="center" valign="middle">
-<a href="assets/portrait.jpg"><img src="assets/portrait.jpg" width="240" alt="Karthik R V — monochrome portrait" /></a>
+<a href="assets/portrait.svg"><img src="assets/portrait.svg" width="280" alt="Karthik R V — monochrome illustrated portrait" /></a>
 </td>
 <td align="center" valign="middle">
 <a href="assets/identity.svg"><img src="assets/identity.svg" width="400" alt="Karthik R V — @KarthikRV1107, Full Stack Developer, Cloud and DevOps Enthusiast. Ship fast. Think deep. Build with purpose." /></a>
