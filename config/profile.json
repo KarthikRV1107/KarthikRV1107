@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "active",
+  "owner": {
+    "primary_name": "Karthik R V",
+    "secondary_name": "@KarthikRV1107",
+    "tagline": "Ship fast. Build with purpose.",
+    "focus": "Full Stack Developer, Cloud & DevOps Enthusiast",
+    "location": "India",
+    "github_username": "KarthikRV1107",
+    "repository": "KarthikRV1107/KarthikRV1107"
+  },
+  "links": [
+    { "id": "github", "label": "GitHub", "url": "https://github.com/KarthikRV1107" },
+    { "id": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/karthik-r-v-154732294/" },
+    { "id": "huggingface", "label": "Hugging Face", "url": "https://huggingface.co/Karthikrv" },
+    { "id": "kaggle", "label": "Kaggle", "url": "https://www.kaggle.com/karthikrv1107" },
+    { "id": "instagram", "label": "Instagram", "url": "https://www.instagram.com/mr._karthik_rv/" }
+  ],
+  "about": {
+    "published_text": "About section in README.md is manually curated and human-controlled."
+  }
+}

@@ -1,0 +1,21 @@
+# Local generator caches and snapshots
+.profile-snapshot.json
+profile-snapshot.json
+*.cache.json
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Editor / OS artifacts
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary validation output
+*.tmp

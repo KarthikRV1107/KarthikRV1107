@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "status": "active",
+  "icon_policy": "simple_icons_monochrome_vendored",
+  "note": "Curated technologies in ordered groups. Monochrome icons vendored from Simple Icons (CC0-1.0) in config/badge_icons.json; text-only fallback if an icon is absent.",
+  "groups": [
+    {
+      "id": "programming",
+      "label": "Programming",
+      "technologies": [
+        { "slug": "typescript", "name": "TypeScript" },
+        { "slug": "python", "name": "Python" },
+        { "slug": "javascript", "name": "JavaScript" },
+        { "slug": "php", "name": "PHP" },
+        { "slug": "html5", "name": "HTML5" }
+      ]
+    },
+    {
+      "id": "ai-ml",
+      "label": "AI & Machine Learning",
+      "technologies": [
+        { "slug": "groq", "name": "Groq" },
+        { "slug": "googlegemini", "name": "Gemini" },
+        { "slug": "huggingface", "name": "Hugging Face" }
+      ]
+    },
+    {
+      "id": "application-engineering",
+      "label": "Application Engineering",
+      "technologies": [
+        { "slug": "react", "name": "React" },
+        { "slug": "vite", "name": "Vite" },
+        { "slug": "tailwindcss", "name": "Tailwind" },
+        { "slug": "framer", "name": "Framer Motion" },
+        { "slug": "fastapi", "name": "FastAPI" },
+        { "slug": "nodejs", "name": "Node.js" },
+        { "slug": "express", "name": "Express" },
+        { "slug": "socketdotio", "name": "Socket.IO" }
+      ]
+    },
+    {
+      "id": "databases-tools",
+      "label": "Databases & Developer Tools",
+      "technologies": [
+        { "slug": "postgresql", "name": "PostgreSQL" },
+        { "slug": "mysql", "name": "MySQL" },
+        { "slug": "docker", "name": "Docker" },
+        { "slug": "webrtc", "name": "WebRTC" },
+        { "slug": "vercel", "name": "Vercel" },
+        { "slug": "redis", "name": "Redis" },
+        { "slug": "minio", "name": "MinIO" },
+        { "slug": "git", "name": "Git" }
+      ]
+    }
+  ]
+}

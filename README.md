@@ -1,109 +1,126 @@
-<div align="center">
-
-<table>
-<tr>
-<td align="center" valign="middle">
-<a href="assets/portrait.svg"><img src="assets/portrait.svg" width="280" alt="Karthik R V — monochrome illustrated portrait" /></a>
-</td>
-<td align="center" valign="middle">
-<a href="assets/identity.svg"><img src="assets/identity.svg" width="400" alt="Karthik R V — @KarthikRV1107, Full Stack Developer, Cloud and DevOps Enthusiast. Ship fast. Think deep. Build with purpose." /></a>
-</td>
-</tr>
-</table>
-
-</div>
+<p align="center">
+  <img src="assets/generated/static/portrait-animated.svg" width="320" alt="Monochrome vector portrait of Karthik R V" /><img src="assets/generated/static/identity.svg" width="440" alt="Karthik R V, @KarthikRV1107 — Full Stack Developer, Cloud & DevOps Enthusiast. Ship fast. Build with purpose." />
+</p>
 
 ## Activity
 
-[![Summary of public repositories, stars, followers, following, and active days](/KarthikRV1107/KarthikRV1107/raw/main/assets/generated/dynamic/stats.svg)](/KarthikRV1107/KarthikRV1107/blob/main/assets/generated/dynamic/stats.svg)
+<p align="center">
+  <img src="assets/generated/dynamic/stats.svg" width="760" alt="Summary of GitHub-reported contributions, eligible public non-fork repositories, and active days over the last 365 completed UTC days" />
+</p>
 
-[![Contribution calendar covering the last 365 days](/KarthikRV1107/KarthikRV1107/raw/main/assets/generated/dynamic/contributions.svg)](/KarthikRV1107/KarthikRV1107/blob/main/assets/generated/dynamic/contributions.svg)
+<p align="center">
+  <img src="assets/generated/dynamic/contributions.svg" width="760" alt="ASCII-style contribution calendar covering the last 365 completed UTC days" />
+</p>
 
-[![Detected language presence across owned public non-fork repositories](/KarthikRV1107/KarthikRV1107/raw/main/assets/generated/dynamic/languages.svg)](/KarthikRV1107/KarthikRV1107/blob/main/assets/generated/dynamic/languages.svg)
+<p align="center">
+  <img src="assets/generated/dynamic/languages.svg" width="760" alt="Detected language and file-type presence across eligible public non-fork repositories" />
+</p>
 
-Metrics are generated automatically from the GitHub API by the workflow in this repository. Repository and language counts cover owned public non-fork repositories, excluding this profile repository; with `GITHUB_TOKEN` present, the calendar uses the full 365-day GraphQL contribution history.
+Contributions and active days reflect GitHub-reported activity over the last 365 completed UTC days (including anonymized private counts where publicly visible). Repository and language metrics cover owned public non-fork repositories, excluding this profile repository and including archived projects; language presence counts overlap. See [Metrics and data scope](docs/metrics.md).
 
 ## About
 
-I'm a full-stack developer and AI builder based in India, drawn to software that survives contact with the real world — flaky networks, messy inputs, tight deadlines, and actual people on the other end.
+I'm a Full Stack Developer and Cloud & DevOps enthusiast based in India, focused on building systems that work under real constraints rather than ideal conditions.
 
-I believe an AI system is only partly defined by its model. The environment it acts in, the context it is given, the tools it can call, the way state is persisted, and how it fails together decide whether it is genuinely useful. That is why I build both the agent and the world around it: multimodal interfaces, OpenEnv training environments for on-call incident response, and tools that reconstruct context from unfinished code.
+I care about the whole path from idea to production: how interfaces respond, how services degrade, how data moves reliably on unreliable networks, and how deployments stay simple enough to maintain. Most of my work sits at the intersection of applied AI, real-time web applications and infrastructure.
 
-I approach engineering from a systems perspective, paying attention not only to individual components but to the relationships between them — how a WebRTC call recovers when a village connection drops, how offline writes merge without losing a patient's record, how a schedule holds up under real operational constraints.
+From Smart India Hackathon 2025 with Kochi Metro Rail Limited to the Meta x Scaler OpenEnv Hackathon 2026 and GramCare's low-bandwidth rural telehealth stack, I gravitate toward problems where engineering choices have a visible human impact. I also enjoy applied ML experimentation on Kaggle and Hugging Face, and hold GitHub YOLO and Quickdraw achievements.
 
-For me, engineering is not just about making things work. It is about understanding why they work, where they fail, and what it takes to make them dependable.
+For me, engineering is not just about making things work. It is about understanding why they work, where they fail, and how they can be improved.
 
 ## Engineering Philosophy
 
-[![Five-step systems approach: Problem, System, Architecture, Implementation, and Evaluation, with a continuous evaluation feedback loop back to Problem](/KarthikRV1107/KarthikRV1107/raw/main/assets/engineering-philosophy.svg)](/KarthikRV1107/KarthikRV1107/blob/main/assets/engineering-philosophy.svg)
-
-Start from the real constraint rather than the ideal demo. Map the people and failure modes, choose the architecture that fits them, ship the working version, then break it and feed what you learn back into the problem. The same loop shows up everywhere from GramCare's offline sync to IncidentOps's agent evaluation.
+<p align="center">
+  <img src="assets/generated/static/engineering-philosophy.svg" width="760" alt="Five-step systems approach: Problem, System, Architecture, Implementation, and Evaluation, with a continuous evaluation feedback loop back to Problem" />
+</p>
 
 ## Current Focus
 
-- **AI Systems Engineering** — tool-using agents, OpenEnv environments, multimodal interfaces, and practical evaluation.
-- **Resilient Full-Stack Architecture** — real-time communication, offline-first sync, and graceful degradation on poor networks.
-- **Hackathons & Applied Impact** — Smart India Hackathon 2025, BWT Hackathon 2026, and systems built for real users.
-- **Cloud & DevOps** — containerized deployments, self-hosted infrastructure, and low-cost stacks that run on one small VM.
+- **AI Systems Engineering** — Tool-using agents, OpenEnv environments, multimodal interfaces and practical evaluation.
+- **Resilient Full-Stack Architecture** — Real-time communication, offline-first sync and graceful degradation on poor networks.
+- **Hackathons & Applied Impact** — Smart India Hackathon 2025, BWT Hackathon 2026 and systems built for real users.
+- **Cloud & DevOps** — Containerized deployments, self-hosted infrastructure and low-cost stacks on a single VM.
 
 ## Selected Projects
 
-1. **[Aurora Suite.ai](https://github.com/KarthikRV1107/Aurora-Suite.ai)** — A multimodal AI assistant combining Groq (Llama 3) and Google Gemini, with `/imagine` image generation, encrypted local auth, and no cloud dependency for user state. [Live demo](https://aurora-suite-ai-five.vercel.app/)  
-`TypeScript` · `React 19` · `Groq` · `Gemini` · `Vercel`
+1. **[Aurora Suite.ai](https://github.com/KarthikRV1107/Aurora-Suite.ai)** — Multimodal AI assistant combining Groq (Llama 3) and Google Gemini, with `/imagine` image generation and encrypted local auth; [live demo](https://aurora-suite-ai-five.vercel.app/).<br>
+   `TypeScript` — `React 19` — `Groq` — `Gemini` — `Vercel`
 
-2. **[IncidentOps — OpenEnv SRE Environment](https://github.com/KarthikRV1107/openenv-codereview)** — Built for the Meta × Scaler OpenEnv Hackathon 2026: an environment where AI agents act as on-call SREs, triaging alerts, investigating logs, and applying remediations across simulated microservices. [Hugging Face Space](https://huggingface.co/spaces/Karthikrv/openenv-codereview)  
-`Python` · `FastAPI` · `Docker` · `OpenEnv`
+2. **[IncidentOps — OpenEnv SRE Environment](https://github.com/KarthikRV1107/openenv-codereview)** — Built for the Meta x Scaler OpenEnv Hackathon 2026: an environment where AI agents act as on-call SREs, triaging alerts, investigating logs and applying remediations across simulated microservices; [Hugging Face Space](https://huggingface.co/spaces/Karthikrv/openenv-codereview).<br>
+   `Python` — `FastAPI` — `Docker` — `OpenEnv`
 
-3. **[KMRL AI Train Scheduler](https://github.com/KarthikRV1107/AI-Driven-Train-Induction-Planning-Scheduling-for-Kochi-Metro-Rail-Limited-KMRL-)** — AI-driven train induction planning and fleet scheduling built for Kochi Metro Rail Limited during Smart India Hackathon 2025.  
-`Python` · `Scheduling` · `Optimization`
+3. **[KMRL AI Train Scheduler](https://github.com/KarthikRV1107/AI-Driven-Train-Induction-Planning-Scheduling-for-Kochi-Metro-Rail-Limited-KMRL-)** — AI-driven train induction planning and fleet scheduling built for Kochi Metro Rail Limited during Smart India Hackathon 2025.<br>
+   `Python` — `Scheduling` — `Optimization`
 
-4. **[DevResume-AI](https://github.com/KarthikRV1107/DevResume-AI)** — Reconstructs coding context from unfinished projects by analyzing source code, detecting incomplete logic, identifying risks, and generating actionable next steps.  
-`TypeScript` · `Code Analysis` · `LLM`
+4. **[DevResume-AI](https://github.com/KarthikRV1107/DevResume-AI)** — Reconstructs coding context from unfinished projects by analyzing source code, detecting incomplete logic, identifying risks and generating actionable next steps.<br>
+   `TypeScript` — `Code Analysis` — `LLM`
 
-5. **[GramCare](https://github.com/KarthikRV1107/Low-Cost-Telehealth-Solution-for-Villages)** — Low-cost, offline-first, low-bandwidth telehealth for rural villages: patient registration, vitals, red-flag triage, peer-to-peer consultations, store-and-forward cases, and versioned offline sync.  
-`FastAPI` · `Socket.IO` · `WebRTC` · `PostgreSQL` · `React` · `Vite`
+5. **[GramCare](https://github.com/KarthikRV1107/Low-Cost-Telehealth-Solution-for-Villages)** — Low-cost, offline-first, low-bandwidth telehealth for rural villages: patient registration, vitals, red-flag triage, peer-to-peer consultations, store-and-forward cases and versioned offline sync.<br>
+   `FastAPI` — `Socket.IO` — `WebRTC` — `PostgreSQL` — `React` — `Vite`
 
-6. **[Blogpost](https://github.com/KarthikRV1107/Blogpost)** — Full-stack blogging platform with authentication, post management, and an editorial interface.  
-`PHP` · `MySQL`
+6. **[Blogpost](https://github.com/KarthikRV1107/Blogpost)** — Full-stack blogging platform with authentication, post management and an editorial interface.<br>
+   `PHP` — `MySQL`
 
-7. **[Wavely](https://github.com/KarthikRV1107/wavely)** — Full-stack music streaming web application with playlist management and seamless playback.  
-`JavaScript` · `React`
+7. **[Wavely](https://github.com/KarthikRV1107/wavely)** — Full-stack music streaming web application with playlist management and seamless playback.<br>
+   `JavaScript` — `React`
 
 ## Technology Stack
 
-**Programming**  
-[![TypeScript](/KarthikRV1107/KarthikRV1107/raw/main/assets/badges/typescript.svg)](/KarthikRV1107/KarthikRV1107/blob/main/assets/badges/typescript.svg) [![Python](/KarthikRV1107/KarthikRV1107/raw/main/assets/badges/python.svg)](/KarthikRV1107/KarthikRV1107/blob/main/assets/badges/python.svg) [![JavaScript](/KarthikRV1107/KarthikRV1107/raw/main/assets/badges/javascript.svg)](/KarthikRV1107/KarthikRV1107/blob/main/assets/badges/javascript.svg) [![PHP](/KarthikRV1107/KarthikRV1107/raw/main/assets/badges/php.svg)](/KarthikRV1107/KarthikRV1107/blob/main/assets/badges/php.svg) [![HTML5](/KarthikRV1107/KarthikRV1107/raw/main/assets/badges/html5.svg)](/KarthikRV1107/KarthikRV1107/blob/main/assets/badges/html5.svg)
+**Programming**<br>
+<img src="assets/generated/static/badges/typescript.svg" height="34" alt="TypeScript" />
+<img src="assets/generated/static/badges/python.svg" height="34" alt="Python" />
+<img src="assets/generated/static/badges/javascript.svg" height="34" alt="JavaScript" />
+<img src="assets/generated/static/badges/php.svg" height="34" alt="PHP" />
+<img src="assets/generated/static/badges/html5.svg" height="34" alt="HTML5" />
 
-**AI &amp; Machine Learning**  
-[![Groq](/KarthikRV1107/KarthikRV1107/raw/main/assets/badges/groq.svg)](/KarthikRV1107/KarthikRV1107/blob/main/assets/badges/groq.svg) [![Gemini](/KarthikRV1107/KarthikRV1107/raw/main/assets/badges/gemini.svg)](/KarthikRV1107/KarthikRV1107/blob/main/assets/badges/gemini.svg) [![Hugging Face](/KarthikRV1107/KarthikRV1107/raw/main/assets/badges/hugging-face.svg)](/KarthikRV1107/KarthikRV1107/blob/main/assets/badges/hugging-face.svg)
+**AI & Machine Learning**<br>
+<img src="assets/generated/static/badges/groq.svg" height="34" alt="Groq" />
+<img src="assets/generated/static/badges/googlegemini.svg" height="34" alt="Gemini" />
+<img src="assets/generated/static/badges/huggingface.svg" height="34" alt="Hugging Face" />
 
-**Application Engineering**  
-[![React](/KarthikRV1107/KarthikRV1107/raw/main/assets/badges/react.svg)](/KarthikRV1107/KarthikRV1107/blob/main/assets/badges/react.svg) [![Vite](/KarthikRV1107/KarthikRV1107/raw/main/assets/badges/vite.svg)](/KarthikRV1107/KarthikRV1107/blob/main/assets/badges/vite.svg) [![Tailwind](/KarthikRV1107/KarthikRV1107/raw/main/assets/badges/tailwind.svg)](/KarthikRV1107/KarthikRV1107/blob/main/assets/badges/tailwind.svg) [![Framer Motion](/KarthikRV1107/KarthikRV1107/raw/main/assets/badges/framer-motion.svg)](/KarthikRV1107/KarthikRV1107/blob/main/assets/badges/framer-motion.svg) [![FastAPI](/KarthikRV1107/KarthikRV1107/raw/main/assets/badges/fastapi.svg)](/KarthikRV1107/KarthikRV1107/blob/main/assets/badges/fastapi.svg) [![Node.js](/KarthikRV1107/KarthikRV1107/raw/main/assets/badges/nodejs.svg)](/KarthikRV1107/KarthikRV1107/blob/main/assets/badges/nodejs.svg) [![Express](/KarthikRV1107/KarthikRV1107/raw/main/assets/badges/express.svg)](/KarthikRV1107/KarthikRV1107/blob/main/assets/badges/express.svg) [![Socket.IO](/KarthikRV1107/KarthikRV1107/raw/main/assets/badges/socketio.svg)](/KarthikRV1107/KarthikRV1107/blob/main/assets/badges/socketio.svg)
+**Application Engineering**<br>
+<img src="assets/generated/static/badges/react.svg" height="34" alt="React" />
+<img src="assets/generated/static/badges/vite.svg" height="34" alt="Vite" />
+<img src="assets/generated/static/badges/tailwindcss.svg" height="34" alt="Tailwind" />
+<img src="assets/generated/static/badges/framer.svg" height="34" alt="Framer Motion" />
+<img src="assets/generated/static/badges/fastapi.svg" height="34" alt="FastAPI" />
+<img src="assets/generated/static/badges/nodejs.svg" height="34" alt="Node.js" />
+<img src="assets/generated/static/badges/express.svg" height="34" alt="Express" />
+<img src="assets/generated/static/badges/socketdotio.svg" height="34" alt="Socket.IO" />
 
-**Databases &amp; Infrastructure**  
-[![PostgreSQL](/KarthikRV1107/KarthikRV1107/raw/main/assets/badges/postgresql.svg)](/KarthikRV1107/KarthikRV1107/blob/main/assets/badges/postgresql.svg) [![MySQL](/KarthikRV1107/KarthikRV1107/raw/main/assets/badges/mysql.svg)](/KarthikRV1107/KarthikRV1107/blob/main/assets/badges/mysql.svg) [![Docker](/KarthikRV1107/KarthikRV1107/raw/main/assets/badges/docker.svg)](/KarthikRV1107/KarthikRV1107/blob/main/assets/badges/docker.svg) [![WebRTC](/KarthikRV1107/KarthikRV1107/raw/main/assets/badges/webrtc.svg)](/KarthikRV1107/KarthikRV1107/blob/main/assets/badges/webrtc.svg) [![Vercel](/KarthikRV1107/KarthikRV1107/raw/main/assets/badges/vercel.svg)](/KarthikRV1107/KarthikRV1107/blob/main/assets/badges/vercel.svg) [![Redis](/KarthikRV1107/KarthikRV1107/raw/main/assets/badges/redis.svg)](/KarthikRV1107/KarthikRV1107/blob/main/assets/badges/redis.svg) [![MinIO](/KarthikRV1107/KarthikRV1107/raw/main/assets/badges/minio.svg)](/KarthikRV1107/KarthikRV1107/blob/main/assets/badges/minio.svg)
+**Databases & Developer Tools**<br>
+<img src="assets/generated/static/badges/postgresql.svg" height="34" alt="PostgreSQL" />
+<img src="assets/generated/static/badges/mysql.svg" height="34" alt="MySQL" />
+<img src="assets/generated/static/badges/docker.svg" height="34" alt="Docker" />
+<img src="assets/generated/static/badges/webrtc.svg" height="34" alt="WebRTC" />
+<img src="assets/generated/static/badges/vercel.svg" height="34" alt="Vercel" />
+<img src="assets/generated/static/badges/redis.svg" height="34" alt="Redis" />
+<img src="assets/generated/static/badges/minio.svg" height="34" alt="MinIO" />
+<img src="assets/generated/static/badges/git.svg" height="34" alt="Git" />
+
+See [Configuration](config/stack.json) for the curated technology catalogue and vendored icon geometry.
 
 ## Recent Public Development
 
-Recently pushed public repositories, ordered by last push. Additional development takes place in private repositories and is reflected in the contribution statistics where available.
+Recently pushed public repositories, ordered by last push.
+Additional development takes place in private repositories and is reflected in the contribution statistics where available.
 
-<!-- RECENT:START -->
-- [Low-Cost-Telehealth-Solution-for-Villages](https://github.com/KarthikRV1107/Low-Cost-Telehealth-Solution-for-Villages) · `Python` · 2026-10-23
-
-- [wavely](https://github.com/KarthikRV1107/wavely) · `JavaScript` · 2026-10-19
-
-- [DevResume-AI](https://github.com/KarthikRV1107/DevResume-AI) · `TypeScript` · 2026-09-18
-
-- [AI-Driven-Train-Induction-Planning-Scheduling-for-Kochi-Metro-Rail-Limited-KMRL-](https://github.com/KarthikRV1107/AI-Driven-Train-Induction-Planning-Scheduling-for-Kochi-Metro-Rail-Limited-KMRL-) · `Python` · 2026-07-16
-
-- [Blogpost](https://github.com/KarthikRV1107/Blogpost) · `PHP` · 2026-04-17
-<!-- RECENT:END -->
+<!-- RECENT_DEVELOPMENT:START -->
+<!-- Managed by scripts/generate_profile.py; do not edit between markers. -->
+- [Low-Cost-Telehealth-Solution-for-Villages](https://github.com/KarthikRV1107/Low-Cost-Telehealth-Solution-for-Villages) — No description provided. (`Python`, last push `2026-10-23`)
+- [wavely](https://github.com/KarthikRV1107/wavely) — A modern full-stack music streaming web application with playlist management, responsive UI, and seamless music playback. (`JavaScript`, last push `2026-10-19`)
+- [DevResume-AI](https://github.com/KarthikRV1107/DevResume-AI) — DevResume AI is an AI-powered tool that reconstructs coding context from unfinished projects by analyzing source code, detecting incomplete logic, identifying risks, and generating actionable next steps to help developers resume work faster. (`TypeScript`, last push `2026-09-18`)
+- [AI-Driven-Train-Induction-Planning-Scheduling-for-Kochi-Metro-Rail-Limited-KMRL-](https://github.com/KarthikRV1107/AI-Driven-Train-Induction-Planning-Scheduling-for-Kochi-Metro-Rail-Limited-KMRL-) — Smart India Hackathon 2025 (`Python`, last push `2026-07-16`)
+- [Blogpost](https://github.com/KarthikRV1107/Blogpost) — Web development using PHP and mysql (`PHP`, last push `2026-04-17`)
+<!-- RECENT_DEVELOPMENT:END -->
 
 ## How This Profile Works
 
-[![Five-stage self-generating profile pipeline: GitHub Actions, GitHub API, Python processing, custom SVG generator, and GitHub README](/KarthikRV1107/KarthikRV1107/raw/main/assets/profile-architecture.svg)](/KarthikRV1107/KarthikRV1107/blob/main/assets/profile-architecture.svg)
+<p align="center">
+  <img src="assets/generated/static/profile-architecture.svg" width="760" alt="Five-stage self-generating profile pipeline: GitHub Actions, REST + GraphQL API, Python Processing, Custom SVG Generator, and GitHub README" />
+</p>
 
-A daily [GitHub Actions workflow](.github/workflows/update-profile.yml) runs [scripts/generate_profile.py](scripts/generate_profile.py), which queries the GitHub API, renders monochrome SVG statistics, and refreshes the recent development list. No third-party stat services, no external badge endpoints — everything is generated from your own data and committed back to this repository.
+See [Architecture](docs/architecture.md), [Metrics and data scope](docs/metrics.md), and [Operations](docs/operations.md) for pipeline details.
 
 ## Links
 
@@ -112,7 +129,4 @@ A daily [GitHub Actions workflow](.github/workflows/update-profile.yml) runs [sc
 - **Hugging Face:** [Karthikrv](https://huggingface.co/Karthikrv)
 - **Kaggle:** [karthikrv1107](https://www.kaggle.com/karthikrv1107)
 - **Instagram:** [mr._karthik_rv](https://www.instagram.com/mr._karthik_rv/)
-
----
-
-`Monochrome by design · generated with Python stdlib and custom SVGs`
+- **Documentation:** [Architecture](docs/architecture.md) · [Design](docs/design.md) · [Metrics and data scope](docs/metrics.md) · [Operations](docs/operations.md) · [Credits](CREDITS.md)

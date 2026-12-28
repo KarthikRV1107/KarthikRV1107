@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "status": "active",
+  "note": "Areas of active exploration and engineering focus. Manually curated, not inferred from repository metrics.",
+  "items": [
+    {
+      "id": "ai-systems-engineering",
+      "title": "AI Systems Engineering",
+      "description": "Tool-using agents, OpenEnv environments, multimodal interfaces and practical evaluation."
+    },
+    {
+      "id": "resilient-full-stack",
+      "title": "Resilient Full-Stack Architecture",
+      "description": "Real-time communication, offline-first sync and graceful degradation on poor networks."
+    },
+    {
+      "id": "hackathons-applied-impact",
+      "title": "Hackathons & Applied Impact",
+      "description": "Smart India Hackathon 2025, BWT Hackathon 2026 and systems built for real users."
+    },
+    {
+      "id": "cloud-devops",
+      "title": "Cloud & DevOps",
+      "description": "Containerized deployments, self-hosted infrastructure and low-cost stacks on a single VM."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "status": "active",
+  "portrait": {
+    "source_path": "assets/source/portrait.svg",
+    "animated_path": "assets/generated/static/portrait-animated.svg",
+    "expected_width": 960,
+    "expected_height": 1200,
+    "display": { "desktop_width_px": 320, "desktop_height_px": 400 },
+    "palette": { "base": "#181818", "shadows": "#505050", "midtones": "#A0A0A0", "highlights": "#E8E8E8" }
+  },
+  "themes": {
+    "dark": {
+      "canvas": "#181818",
+      "surface": "#1E1E1E",
+      "border": "#30363D",
+      "text_primary": "#E8E8E8",
+      "text_secondary": "#A0A0A0",
+      "text_muted": "#737373",
+      "intensity": ["#707070", "#8C8C8C", "#A8A8A8", "#C8C8C8", "#E8E8E8"]
+    }
+  },
+  "typography": {
+    "candidate_font_family": "JetBrains Mono",
+    "candidate_font_license": "SIL OFL 1.1",
+    "font_subsets": {
+      "regular": "assets/fonts/JetBrainsMono-Regular.woff",
+      "bold": "assets/fonts/JetBrainsMono-Bold.woff"
+    },
+    "font_license_path": "assets/fonts/OFL.txt",
+    "fallback_stack": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+  },
+  "card_width_px": 760,
+  "identity": {
+    "width_px": 440,
+    "height_px": 400,
+    "background": "#181818",
+    "text_primary": "#E8E8E8",
+    "text_secondary": "#A0A0A0",
+    "divider": "#505050",
+    "duration_seconds": 5
+  }
+}

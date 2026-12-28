@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "status": "curated",
+  "note": "Broad summary categories. No numerical proficiency scores.",
+  "categories": [
+    {
+      "id": "ai-agents",
+      "label": "AI & Agents",
+      "items": ["LLM Agents", "OpenEnv", "Groq", "Google Gemini", "Hugging Face", "Kaggle"]
+    },
+    {
+      "id": "fullstack",
+      "label": "Full-Stack",
+      "items": ["React 19", "TypeScript", "Vite", "Tailwind CSS", "Framer Motion", "FastAPI", "Node.js", "PHP"]
+    },
+    {
+      "id": "realtime-offline",
+      "label": "Real-Time & Offline",
+      "items": ["Socket.IO", "WebRTC", "Perfect Negotiation", "Delta Sync", "Store-and-Forward"]
+    },
+    {
+      "id": "databases-infra",
+      "label": "Databases & Infrastructure",
+      "items": ["PostgreSQL", "MySQL", "Docker", "Redis", "MinIO", "Vercel", "Hugging Face Spaces"]
+    }
+  ]
+}

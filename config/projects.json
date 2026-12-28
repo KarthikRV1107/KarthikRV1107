@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "status": "curated",
+  "note": "Curated engineering projects. Ordered by significance, not star count.",
+  "projects": [
+    {
+      "id": "aurora-suite-ai",
+      "name": "Aurora Suite.ai",
+      "summary": "Multimodal AI assistant combining Groq (Llama 3) and Google Gemini, with /imagine image generation, encrypted local auth and no cloud dependency for user state.",
+      "url": "https://github.com/KarthikRV1107/Aurora-Suite.ai",
+      "extra_link": { "label": "Live demo", "url": "https://aurora-suite-ai-five.vercel.app/" },
+      "stack": ["TypeScript", "React 19", "Groq", "Gemini", "Vercel"]
+    },
+    {
+      "id": "incidentops",
+      "name": "IncidentOps — OpenEnv SRE Environment",
+      "summary": "Built for the Meta x Scaler OpenEnv Hackathon 2026: an environment where AI agents act as on-call SREs, triaging alerts, investigating logs and applying remediations across simulated microservices.",
+      "url": "https://github.com/KarthikRV1107/openenv-codereview",
+      "extra_link": { "label": "Hugging Face Space", "url": "https://huggingface.co/spaces/Karthikrv/openenv-codereview" },
+      "stack": ["Python", "FastAPI", "Docker", "OpenEnv"]
+    },
+    {
+      "id": "kmrl-scheduler",
+      "name": "KMRL AI Train Scheduler",
+      "summary": "AI-driven train induction planning and fleet scheduling built for Kochi Metro Rail Limited during Smart India Hackathon 2025.",
+      "url": "https://github.com/KarthikRV1107/AI-Driven-Train-Induction-Planning-Scheduling-for-Kochi-Metro-Rail-Limited-KMRL-",
+      "stack": ["Python", "Scheduling", "Optimization"]
+    },
+    {
+      "id": "devresume-ai",
+      "name": "DevResume-AI",
+      "summary": "Reconstructs coding context from unfinished projects by analyzing source code, detecting incomplete logic, identifying risks and generating actionable next steps.",
+      "url": "https://github.com/KarthikRV1107/DevResume-AI",
+      "stack": ["TypeScript", "Code Analysis", "LLM"]
+    },
+    {
+      "id": "gramcare",
+      "name": "GramCare",
+      "summary": "Low-cost, offline-first, low-bandwidth telehealth for rural villages: patient registration, vitals, red-flag triage, peer-to-peer consultations, store-and-forward cases and versioned offline sync.",
+      "url": "https://github.com/KarthikRV1107/Low-Cost-Telehealth-Solution-for-Villages",
+      "stack": ["FastAPI", "Socket.IO", "WebRTC", "PostgreSQL", "React", "Vite"]
+    },
+    {
+      "id": "blogpost",
+      "name": "Blogpost",
+      "summary": "Full-stack blogging platform with authentication, post management and an editorial interface.",
+      "url": "https://github.com/KarthikRV1107/Blogpost",
+      "stack": ["PHP", "MySQL"]
+    },
+    {
+      "id": "wavely",
+      "name": "Wavely",
+      "summary": "Full-stack music streaming web application with playlist management and seamless playback.",
+      "url": "https://github.com/KarthikRV1107/wavely",
+      "stack": ["JavaScript", "React"]
+    }
+  ]
+}

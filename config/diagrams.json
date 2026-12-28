@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "status": "active",
+  "philosophy": {
+    "title": "Engineering Philosophy — Problem to Evaluation Feedback Loop",
+    "description": "Five-stage engineering workflow from problem framing through system design, architecture, implementation and evaluation, with continuous feedback.",
+    "steps": [
+      { "number": "01", "title": "Problem", "description": "Map the real constraint before writing code" },
+      { "number": "02", "title": "System", "description": "Identify users, flows and failure modes" },
+      { "number": "03", "title": "Architecture", "description": "Design clear boundaries and trade-offs" },
+      { "number": "04", "title": "Implementation", "description": "Ship the working version, keep it simple" },
+      { "number": "05", "title": "Evaluation", "description": "Test on real networks, measure and refine" }
+    ],
+    "feedback_label": "continuous evaluation",
+    "footer": "Iterative flow: evaluation insights inform the next cycle of problem framing and architecture."
+  },
+  "architecture": {
+    "title": "How This Profile Works — Self-Generating Architecture",
+    "description": "Five-stage pipeline from GitHub Actions scheduling through read-only API fetch, Python processing, custom SVG generation and gated README publication.",
+    "stages": [
+      {
+        "number": "01",
+        "title": ["GitHub", "Actions"],
+        "subtitle": ["Daily schedule", "or manual run"]
+      },
+      {
+        "number": "02",
+        "title": ["REST +", "GraphQL"],
+        "subtitle": ["Read-only", "data fetch"]
+      },
+      {
+        "number": "03",
+        "title": ["Python", "Processing"],
+        "subtitle": ["Normalize &", "validate"]
+      },
+      {
+        "number": "04",
+        "title": ["Custom SVG", "Generator"],
+        "subtitle": ["Deterministic", "rendering"]
+      },
+      {
+        "number": "05",
+        "title": ["GitHub", "README"],
+        "subtitle": ["Gated bot", "commit publish"]
+      }
+    ],
+    "footer": "Gated bot commits update only dynamic SVGs and the Recent Public Development block; other prose stays human-controlled."
+  }
+}

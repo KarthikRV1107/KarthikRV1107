@@ -1,0 +1,35 @@
+name: Validate profile
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate configs, SVGs and README
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate static assets and README
+        run: python scripts/validate.py
+
+      - name: Confirm static generator is deterministic
+        run: |
+          set -euo pipefail
+          python scripts/generate_static.py
+          git diff --exit-code -- assets/generated/static
