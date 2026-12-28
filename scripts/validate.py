@@ -127,16 +127,16 @@ def check_header(theme: dict[str, Any]) -> None:
     if '#0d1117' in portrait:
         raise ValidationError("portrait-animated.svg: stale dark backdrop (#0d1117)")
 
-    portrait_anim = re.search(r'<animate attributeName="height"[^>]+dur="([^"]+)"', portrait)
-    if not portrait_anim or portrait_anim.group(1) != duration:
-        raise ValidationError(f"portrait-animated.svg: expected {duration} reveal animation")
+    portrait_anim = re.search(r'<animate attributeName="height"[^>]+>', portrait)
+    if not portrait_anim or f'dur="{duration}"' not in portrait_anim.group(0) or 'calcMode="linear"' not in portrait_anim.group(0):
+        raise ValidationError(f"portrait-animated.svg: expected smooth linear {duration} reveal animation")
 
     clips = re.findall(r'<animate attributeName="width"[^>]+>', identity)
     if len(clips) != 5:
-        raise ValidationError(f"identity.svg: expected 5 word-reveal clips, found {len(clips)}")
+        raise ValidationError(f"identity.svg: expected 5 letter-reveal clips, found {len(clips)}")
     for anim in clips:
-        if f'dur="{duration}"' not in anim:
-            raise ValidationError(f"identity.svg: reveal must last {duration}")
+        if f'dur="{duration}"' not in anim or 'calcMode="discrete"' not in anim:
+            raise ValidationError(f"identity.svg: letter reveal must be discrete over {duration}")
         values = re.search(r'values="([^"]+)"', anim)
         key_times = re.search(r'keyTimes="([^"]+)"', anim)
         if not values or not key_times or len(values.group(1).split(";")) != len(key_times.group(1).split(";")):

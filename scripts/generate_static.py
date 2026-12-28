@@ -6,7 +6,7 @@ subsets from ``assets/fonts/`` (SIL OFL 1.1), and writes self-contained SVGs to
 
 Generated assets:
   * assets/generated/static/portrait-animated.svg        (960x1200 portrait frame)
-  * assets/generated/static/identity.svg                 (440x400 word-by-word reveal)
+  * assets/generated/static/identity.svg                 (440x400 letter-by-letter reveal)
   * assets/generated/static/engineering-philosophy.svg   (760x380 flow diagram)
   * assets/generated/static/profile-architecture.svg     (760x176 pipeline diagram)
   * assets/generated/static/badges/<slug>.svg            (34px icon pills)
@@ -99,7 +99,7 @@ def reduced_motion_css(prefix: str) -> str:
     )
 
 
-def word_reveal_clip(
+def letter_reveal_clip(
     line_id: str,
     text: str,
     y: int,
@@ -108,20 +108,16 @@ def word_reveal_clip(
     end: float,
     duration: float,
 ) -> str:
-    """Build a stepped word-by-word clipPath, paced to the portrait reveal."""
+    """Build a stepped letter-by-letter clipPath paced to the portrait reveal.
+
+    ``values`` and ``keyTimes`` always have identical lengths so browsers never
+    discard the SMIL animation; each discrete step reveals exactly one glyph.
+    """
     advance = IDENTITY_ADVANCE[size]
     y_offset, height = CLIP_GEOMETRY[size]
-    words = text.split()
-    values = [0]
-    key_times = [0]
-    cumulative = 0
-    for index, word in enumerate(words):
-        cumulative += len(word)
-        values.append(round(min(CLIP_MAX_WIDTH, TEXT_X + cumulative * advance + 2), 1))
-        key_times.append(round(start + (end - start) * index / max(len(words) - 1, 1), 6))
-        cumulative += 1
-    values.append(CLIP_MAX_WIDTH)
-    key_times.append(1)
+    count = len(text)
+    values = [0] + [round(min(CLIP_MAX_WIDTH, TEXT_X + step * advance + 2), 1) for step in range(1, count + 1)] + [CLIP_MAX_WIDTH]
+    key_times = [0] + [round(start + (end - start) * step / count, 6) for step in range(1, count + 1)] + [1]
     vals = ";".join(fmt(v, 1) for v in values)
     times = ";".join(fmt(t, 6) for t in key_times)
     return (
@@ -155,7 +151,7 @@ def generate_identity(profile: dict[str, Any], theme: dict[str, Any]) -> str:
     text_uses_animated: list[str] = []
     text_uses_static: list[str] = []
     for line_id, text, y, size, weight, fill, start, end in lines:
-        defs.append(word_reveal_clip(line_id, text, y, size, start, end, duration))
+        defs.append(letter_reveal_clip(line_id, text, y, size, start, end, duration))
         defs.append(
             f'<text id="{line_id}" x="28" y="{y}" fill="{fill}" '
             f'font-family={quoteattr(SERIF_FALLBACK)} font-size="{size}" font-weight="{weight}">'
@@ -364,8 +360,7 @@ def generate_portrait(profile: dict[str, Any], theme: dict[str, Any]) -> str:
     img_w, img_h = round(source_w * scale, 2), float(canvas_h)
     img_x = round((canvas_w - img_w) / 2, 2)
     rx = round(18 * scale, 2)
-    values = ";".join(fmt(float(v) * scale, 2) for v in animate.group(1).split(";"))
-    duration, calc_mode, fill = animate.group(2), animate.group(3), animate.group(4)
+    duration, fill = animate.group(2), animate.group(4)
     title = f"{profile['owner']['primary_name']}, monochrome illustrated portrait"
 
     return (
@@ -378,8 +373,8 @@ def generate_portrait(profile: dict[str, Any], theme: dict[str, Any]) -> str:
         f'<defs><clipPath id="c"><rect x="{fmt(img_x)}" y="0" width="{fmt(img_w)}" '
         f'height="{fmt(img_h)}" rx="{fmt(rx)}"/></clipPath>'
         f'<clipPath id="r"><rect x="{fmt(img_x)}" y="0" width="{fmt(img_w)}" height="{fmt(img_h)}">'
-        f'<animate attributeName="height" values="{values}" dur="{duration}" '
-        f'calcMode="{calc_mode}" fill="{fill}"/></rect></clipPath></defs>'
+        f'<animate attributeName="height" values="0;{fmt(img_h)}" dur="{duration}" '
+        f'calcMode="linear" fill="{fill}"/></rect></clipPath></defs>'
         f'<rect x="0" y="0" width="{canvas_w}" height="{canvas_h}" fill="{canvas}"/>'
         f'<g clip-path="url(#c)"><rect x="{fmt(img_x)}" y="0" width="{fmt(img_w)}" height="{fmt(img_h)}" '
         f'fill="{canvas}"/><image x="{fmt(img_x)}" y="0" width="{fmt(img_w)}" height="{fmt(img_h)}" '

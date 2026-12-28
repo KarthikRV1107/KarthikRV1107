@@ -77,14 +77,15 @@ class IdentityTests(unittest.TestCase):
         self.assertEqual(texts["line-focus-1"][1], "Full Stack Developer")
         self.assertEqual(html.unescape(texts["line-focus-2"][1]), "Cloud & DevOps Enthusiast")
 
-    def test_identity_reveals_word_by_word_in_sync_with_portrait(self) -> None:
+    def test_identity_reveals_letter_by_letter_in_sync_with_portrait(self) -> None:
         theme = generate_static.load_json("theme.json")
         profile = generate_static.load_json("profile.json")
         identity = (ROOT / "assets/generated/static/identity.svg").read_text(encoding="utf-8")
         portrait = (ROOT / "assets/generated/static/portrait-animated.svg").read_text(encoding="utf-8")
         duration = f'{theme["identity"]["duration_seconds"]:g}s'
-        anim = re.search(r'<animate attributeName="height"[^>]+dur="([^"]+)"', portrait)
-        self.assertEqual(anim.group(1), duration)
+        anim = re.search(r'<animate attributeName="height"[^>]+>', portrait).group(0)
+        self.assertIn(f'dur="{duration}"', anim)
+        self.assertIn('calcMode="linear"', anim)
 
         lines = {
             "line-name": profile["owner"]["primary_name"],
@@ -105,13 +106,15 @@ class IdentityTests(unittest.TestCase):
         for line_id, text in lines.items():
             tag = clips[line_id]
             self.assertIn(f'dur="{duration}"', tag)
-            values = re.search(r'values="([^"]+)"', tag).group(1).split(";")
+            self.assertIn('calcMode="discrete"', tag)
+            values = [float(v) for v in re.search(r'values="([^"]+)"', tag).group(1).split(";")]
             key_times = [float(t) for t in re.search(r'keyTimes="([^"]+)"', tag).group(1).split(";")]
             self.assertEqual(len(values), len(key_times))
-            self.assertEqual(len(values), len(text.split()) + 2, line_id)
+            self.assertEqual(len(values), len(text) + 2, line_id)
             self.assertEqual(key_times[0], 0)
             self.assertEqual(key_times[-1], 1)
             self.assertEqual(key_times, sorted(key_times))
+            self.assertEqual(values, sorted(values))
 
 
 class GlyphTests(unittest.TestCase):

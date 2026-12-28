@@ -42,8 +42,8 @@
 
 ## Implemented Cards
 
-- **`portrait-animated.svg` (960 x 1200, displayed 320 x 400):** Owner's 2:3 monochrome portrait centered uncropped on the `#181818` header canvas with its 3-second top-to-bottom reveal animation, generated from the background-matched `assets/source/portrait-matched.svg`.
-- **`identity.svg` (440 x 400):** 3-second stepped **word-by-word** reveal over five lines (`Karthik R V`, `@KarthikRV1107`, two focus lines and `Ship fast. Build with purpose.`), paced to the portrait's 3-second animation using per-line `<clipPath>` animations at word boundaries, with a `prefers-reduced-motion: reduce` static fallback.
+- **`portrait-animated.svg` (960 x 1200, displayed 320 x 400):** Owner's 2:3 monochrome portrait centered uncropped on the `#181818` header canvas with a smooth, continuous (`calcMode="linear"`) 3-second top-to-bottom reveal, generated from the background-matched `assets/source/portrait-matched.svg`. Two linear keyframes avoid step jitter entirely.
+- **`identity.svg` (440 x 400):** 3-second **letter-by-letter** typing reveal over five lines (`Karthik R V`, `@KarthikRV1107`, two focus lines and `Ship fast. Build with purpose.`), paced to the portrait's 3-second animation using per-line `<clipPath>` animations with one discrete step per character and equal-length `values`/`keyTimes` so no browser drops the animation. Includes a `prefers-reduced-motion: reduce` static fallback.
 - **`stats.svg` (760 x 128):** Three-column summary strip — Contributions, Public repos, Active days — separated by vertical hairlines.
 - **`contributions.svg` (760 x 408):** Two-band ASCII calendar (27 week columns per band, 7 rows per band) with month markers and a five-level grayscale legend. Zero-contribution days render as `·` rather than blank cells so the calendar reads as a text art piece.
 - **`languages.svg` (760 x 376):** Ranked table of detected languages with proportional grayscale presence bars (`count / owned public repos`, currently 9) and an overlap footnote.
