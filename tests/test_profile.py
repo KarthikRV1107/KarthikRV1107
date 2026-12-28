@@ -52,8 +52,9 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual(theme["themes"]["dark"]["canvas"], theme["identity"]["background"])
         self.assertNotIn("#0d1117", generated)
         self.assertNotIn("<animate", generated)
-        self.assertIn(".portrait-reveal{opacity:0;animation:portrait-reveal 2.5s ease-out forwards}", generated)
-        self.assertIn("@keyframes portrait-reveal{to{opacity:1}}", generated)
+        self.assertIn(".portrait-wipe{transform-box:fill-box;transform-origin:center bottom;transform:scaleY(1);animation:portrait-wipe 5s linear forwards}", generated)
+        self.assertIn("@keyframes portrait-wipe{from{transform:scaleY(1)}to{transform:scaleY(0)}}", generated)
+        self.assertIn('<rect class="portrait-wipe"', generated)
         uri = re.search(r'href="data:image/[^;]+;base64,([^"]+)"', generated).group(1)
         self.assertLessEqual(len(uri), 120_000)
 
@@ -107,8 +108,8 @@ class IdentityTests(unittest.TestCase):
         self.assertEqual(all_delays, sorted(all_delays))
         self.assertLessEqual(all_delays[-1], seconds)
         self.assertEqual(len(all_delays), sum(len(line) for line in lines))
-        fade = float(re.search(r'animation:portrait-reveal ([0-9.]+)s', portrait).group(1))
-        self.assertLessEqual(fade, seconds)
+        wipe = float(re.search(r'animation:portrait-wipe ([0-9.]+)s linear', portrait).group(1))
+        self.assertEqual(wipe, seconds)
 
 
 class GlyphTests(unittest.TestCase):

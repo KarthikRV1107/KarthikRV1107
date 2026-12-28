@@ -128,13 +128,18 @@ def check_header(theme: dict[str, Any]) -> None:
         raise ValidationError("portrait-animated.svg: stale dark backdrop (#0d1117)")
 
     seconds = float(theme["identity"]["duration_seconds"])
-    fade = f"{seconds * 0.5:g}s"
     if "<animate" in portrait or "<animate" in identity:
         raise ValidationError("header cards must use CSS animations, not SMIL geometry animation")
-    if f".portrait-reveal{{opacity:0;animation:portrait-reveal {fade} ease-out forwards}}" not in portrait:
-        raise ValidationError(f"portrait-animated.svg: expected CSS opacity fade-in over {fade}")
-    if "@keyframes portrait-reveal{to{opacity:1}}" not in portrait:
-        raise ValidationError("portrait-animated.svg: missing portrait-reveal keyframes")
+    wipe_css = (
+        ".portrait-wipe{transform-box:fill-box;transform-origin:center bottom;"
+        f"transform:scaleY(1);animation:portrait-wipe {duration} linear forwards}}"
+    )
+    if wipe_css not in portrait:
+        raise ValidationError(f"portrait-animated.svg: expected CSS top-to-bottom wipe over {duration}")
+    if "@keyframes portrait-wipe{from{transform:scaleY(1)}to{transform:scaleY(0)}}" not in portrait:
+        raise ValidationError("portrait-animated.svg: missing portrait-wipe keyframes")
+    if '<rect class="portrait-wipe"' not in portrait:
+        raise ValidationError("portrait-animated.svg: missing canvas-coloured wipe cover")
     embedded = re.search(r'href="data:image/[^;]+;base64,([^"]+)"', portrait)
     if not embedded or len(embedded.group(1)) > 120_000:
         raise ValidationError("portrait-animated.svg: embedded portrait is missing or too large (>90 KB)")

@@ -345,13 +345,14 @@ def generate_portrait(profile: dict[str, Any], theme: dict[str, Any]) -> str:
     duration = f"{fmt(float(theme['identity']['duration_seconds']), 0)}s"
     title = f"{profile['owner']['primary_name']}, monochrome illustrated portrait"
 
-    # Opacity-only animation: compositor-friendly (no clip-path or SMIL geometry
-    # recomputation over the embedded JPEG), so it stays smooth on GitHub.
-    fade = f"{fmt(float(theme['identity']['duration_seconds']) * 0.5, 1)}s"
+    # Top-to-bottom wipe without animating clip geometry over the JPEG: a solid
+    # canvas-coloured cover shrinks upward (origin at bottom) via CSS transform,
+    # so only an opaque rect is recomposited each frame while the image stays put.
     style = (
-        f".portrait-reveal{{opacity:0;animation:portrait-reveal {fade} ease-out forwards}}"
-        "@keyframes portrait-reveal{to{opacity:1}}"
-        "@media (prefers-reduced-motion:reduce){.portrait-reveal{opacity:1;animation:none}}"
+        f".portrait-wipe{{transform-box:fill-box;transform-origin:center bottom;"
+        f"transform:scaleY(1);animation:portrait-wipe {duration} linear forwards}}"
+        "@keyframes portrait-wipe{from{transform:scaleY(1)}to{transform:scaleY(0)}}"
+        "@media (prefers-reduced-motion:reduce){.portrait-wipe{transform:scaleY(0);animation:none}}"
     )
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:c2pa="http://c2pa.org/manifest" '
@@ -359,14 +360,16 @@ def generate_portrait(profile: dict[str, Any], theme: dict[str, Any]) -> str:
         f'role="img" aria-label={quoteattr(title)}>'
         f"<title>{escape(title)}</title>"
         f"<desc>Monochrome illustrated portrait of {escape(profile['owner']['primary_name'])} "
-        f"with a {fade} CSS fade-in animation, centered at its native aspect ratio.</desc>"
+        f"with a {duration} top-to-bottom CSS wipe animation, centered at its native aspect ratio.</desc>"
         f"<style>{style}</style>"
         f'<defs><clipPath id="c"><rect x="{fmt(img_x)}" y="0" width="{fmt(img_w)}" '
         f'height="{fmt(img_h)}" rx="{fmt(rx)}"/></clipPath></defs>'
         f'<rect x="0" y="0" width="{canvas_w}" height="{canvas_h}" fill="{canvas}"/>'
         f'<g clip-path="url(#c)"><rect x="{fmt(img_x)}" y="0" width="{fmt(img_w)}" height="{fmt(img_h)}" '
-        f'fill="{canvas}"/><image class="portrait-reveal" x="{fmt(img_x)}" y="0" '
-        f'width="{fmt(img_w)}" height="{fmt(img_h)}" href="{data_uri.group(1)}"/></g>'
+        f'fill="{canvas}"/><image x="{fmt(img_x)}" y="0" '
+        f'width="{fmt(img_w)}" height="{fmt(img_h)}" href="{data_uri.group(1)}"/>'
+        f'<rect class="portrait-wipe" x="{fmt(img_x)}" y="0" width="{fmt(img_w)}" '
+        f'height="{fmt(img_h)}" fill="{canvas}"/></g>'
         + (metadata.group(0) if metadata else "")
         + "</svg>\n"
     )
