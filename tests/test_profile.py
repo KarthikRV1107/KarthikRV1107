@@ -83,6 +83,7 @@ class IdentityTests(unittest.TestCase):
         identity = (ROOT / "assets/generated/static/identity.svg").read_text(encoding="utf-8")
         portrait = (ROOT / "assets/generated/static/portrait-animated.svg").read_text(encoding="utf-8")
         duration = f'{theme["identity"]["duration_seconds"]:g}s'
+        self.assertIn('height="0"><animate attributeName="height"', portrait)
         anim = re.search(r'<animate attributeName="height"[^>]+>', portrait).group(0)
         self.assertIn(f'dur="{duration}"', anim)
         self.assertIn('calcMode="linear"', anim)
@@ -103,15 +104,19 @@ class IdentityTests(unittest.TestCase):
             )
         )
         self.assertEqual(set(clips), set(lines))
+        rects = dict(re.findall(r'<clipPath id="clip-([^"]+)"[^>]*>(<rect[^>]+>)', identity))
         for line_id, text in lines.items():
+            self.assertIn('width="0"', rects[line_id])
             tag = clips[line_id]
             self.assertIn(f'dur="{duration}"', tag)
-            self.assertIn('calcMode="discrete"', tag)
+            self.assertIn('calcMode="linear"', tag)
             values = [float(v) for v in re.search(r'values="([^"]+)"', tag).group(1).split(";")]
             key_times = [float(t) for t in re.search(r'keyTimes="([^"]+)"', tag).group(1).split(";")]
             self.assertEqual(len(values), len(key_times))
-            self.assertEqual(len(values), len(text) + 2, line_id)
+            self.assertEqual(len(values), len(text) + 3, line_id)
+            self.assertEqual(values[:2], [0, 0])
             self.assertEqual(key_times[0], 0)
+            self.assertGreater(key_times[1], 0)
             self.assertEqual(key_times[-1], 1)
             self.assertEqual(key_times, sorted(key_times))
             self.assertEqual(values, sorted(values))

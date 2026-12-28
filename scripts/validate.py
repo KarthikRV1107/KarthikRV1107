@@ -116,7 +116,7 @@ def check_svgs(stack: dict[str, Any]) -> int:
 
 
 def check_header(theme: dict[str, Any]) -> None:
-    """The header pair must share one canvas colour and one 3s reveal timeline."""
+    """The header pair must share one canvas colour and one smooth reveal timeline."""
     portrait = (ROOT / "assets/generated/static/portrait-animated.svg").read_text(encoding="utf-8")
     identity = (ROOT / "assets/generated/static/identity.svg").read_text(encoding="utf-8")
     canvas = theme["themes"]["dark"]["canvas"]
@@ -127,23 +127,36 @@ def check_header(theme: dict[str, Any]) -> None:
     if '#0d1117' in portrait:
         raise ValidationError("portrait-animated.svg: stale dark backdrop (#0d1117)")
 
+    portrait_clip = re.search(r'<clipPath id="r"><rect[^>]+>', portrait)
     portrait_anim = re.search(r'<animate attributeName="height"[^>]+>', portrait)
-    if not portrait_anim or f'dur="{duration}"' not in portrait_anim.group(0) or 'calcMode="linear"' not in portrait_anim.group(0):
-        raise ValidationError(f"portrait-animated.svg: expected smooth linear {duration} reveal animation")
+    if (
+        not portrait_clip
+        or 'height="0"' not in portrait_clip.group(0)
+        or not portrait_anim
+        or f'dur="{duration}"' not in portrait_anim.group(0)
+        or 'calcMode="linear"' not in portrait_anim.group(0)
+    ):
+        raise ValidationError(f"portrait-animated.svg: expected smooth linear {duration} reveal starting at 0")
 
+    clip_rects = re.findall(r'<clipPath id="clip-[^"]+"[^>]*><rect[^>]+>', identity)
     clips = re.findall(r'<animate attributeName="width"[^>]+>', identity)
-    if len(clips) != 5:
+    if len(clips) != 5 or len(clip_rects) != 5:
         raise ValidationError(f"identity.svg: expected 5 letter-reveal clips, found {len(clips)}")
-    for anim in clips:
-        if f'dur="{duration}"' not in anim or 'calcMode="discrete"' not in anim:
-            raise ValidationError(f"identity.svg: letter reveal must be discrete over {duration}")
+    for rect, anim in zip(clip_rects, clips):
+        if 'width="0"' not in rect:
+            raise ValidationError("identity.svg: reveal clips must start at width 0")
+        if f'dur="{duration}"' not in anim or 'calcMode="linear"' not in anim:
+            raise ValidationError(f"identity.svg: letter reveal must interpolate smoothly over {duration}")
         values = re.search(r'values="([^"]+)"', anim)
         key_times = re.search(r'keyTimes="([^"]+)"', anim)
         if not values or not key_times or len(values.group(1).split(";")) != len(key_times.group(1).split(";")):
             raise ValidationError("identity.svg: values and keyTimes length mismatch")
+        widths = [float(v) for v in values.group(1).split(";")]
         times = [float(t) for t in key_times.group(1).split(";")]
         if times != sorted(times) or times[0] != 0 or times[-1] != 1:
             raise ValidationError("identity.svg: invalid keyTimes sequence")
+        if widths[0] != 0 or widths[1] != 0 or times[1] <= 0:
+            raise ValidationError("identity.svg: each line must hold blank until its start time")
 
 
 def fmt_duration(value: float | int) -> str:

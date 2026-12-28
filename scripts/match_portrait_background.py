@@ -56,7 +56,7 @@ def match_background(data: bytes, target: tuple[int, int, int]) -> bytes:
                 queue.append((nx, ny))
 
     output = io.BytesIO()
-    image.save(output, format="JPEG", quality=95, subsampling=0, optimize=True)
+    image.save(output, format="JPEG", quality=85, subsampling=0, optimize=True)
     return output.getvalue()
 
 

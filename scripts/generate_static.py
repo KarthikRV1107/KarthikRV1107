@@ -108,23 +108,24 @@ def letter_reveal_clip(
     end: float,
     duration: float,
 ) -> str:
-    """Build a stepped letter-by-letter clipPath paced to the portrait reveal.
+    """Build a smooth letter-by-letter clipPath paced to the portrait reveal.
 
-    ``values`` and ``keyTimes`` always have identical lengths so browsers never
-    discard the SMIL animation; each discrete step reveals exactly one glyph.
+    Starts at width 0 so no fully revealed frame can flash before SMIL begins;
+    ``values`` and ``keyTimes`` have identical lengths and linear interpolation
+    glides continuously from one character boundary to the next.
     """
     advance = IDENTITY_ADVANCE[size]
     y_offset, height = CLIP_GEOMETRY[size]
     count = len(text)
-    values = [0] + [round(min(CLIP_MAX_WIDTH, TEXT_X + step * advance + 2), 1) for step in range(1, count + 1)] + [CLIP_MAX_WIDTH]
-    key_times = [0] + [round(start + (end - start) * step / count, 6) for step in range(1, count + 1)] + [1]
+    values = [0, 0] + [round(min(CLIP_MAX_WIDTH, TEXT_X + step * advance + 2), 1) for step in range(1, count + 1)] + [CLIP_MAX_WIDTH]
+    key_times = [0, start] + [round(start + (end - start) * step / count, 6) for step in range(1, count + 1)] + [1]
     vals = ";".join(fmt(v, 1) for v in values)
     times = ";".join(fmt(t, 6) for t in key_times)
     return (
         f'<clipPath id="clip-{line_id}" clipPathUnits="userSpaceOnUse">'
-        f'<rect x="{CLIP_X}" y="{y - y_offset}" width="{CLIP_MAX_WIDTH}" height="{height}">'
+        f'<rect x="{CLIP_X}" y="{y - y_offset}" width="0" height="{height}">'
         f'<animate attributeName="width" begin="0s" dur="{fmt(duration, 0)}s" '
-        f'values="{vals}" keyTimes="{times}" calcMode="discrete" repeatCount="1" fill="freeze"/>'
+        f'values="{vals}" keyTimes="{times}" calcMode="linear" repeatCount="1" fill="freeze"/>'
         f"</rect></clipPath>"
     )
 
@@ -141,7 +142,7 @@ def generate_identity(profile: dict[str, Any], theme: dict[str, Any]) -> str:
 
     lines = [
         ("line-name", owner["primary_name"], 122, 40, 700, dark["text_primary"], 0.03, 0.23),
-        ("line-alias", owner["secondary_name"], 158, 22, 400, dark["text_secondary"], 0.24, 0.36),
+        ("line-alias", owner["secondary_name"], 158, 22, 400, dark["text_secondary"], 0.24, 0.37),
         ("line-focus-1", focus_parts[0], 212, 18, 400, dark["text_secondary"], 0.37, 0.56),
         ("line-focus-2", focus_parts[1], 240, 18, 400, dark["text_secondary"], 0.57, 0.77),
         ("line-tagline", owner["tagline"], 310, 18, 400, dark["text_primary"], 0.78, 0.97),
@@ -360,7 +361,8 @@ def generate_portrait(profile: dict[str, Any], theme: dict[str, Any]) -> str:
     img_w, img_h = round(source_w * scale, 2), float(canvas_h)
     img_x = round((canvas_w - img_w) / 2, 2)
     rx = round(18 * scale, 2)
-    duration, fill = animate.group(2), animate.group(4)
+    fill = animate.group(4)
+    duration = f"{fmt(float(theme['identity']['duration_seconds']), 0)}s"
     title = f"{profile['owner']['primary_name']}, monochrome illustrated portrait"
 
     return (
@@ -372,7 +374,7 @@ def generate_portrait(profile: dict[str, Any], theme: dict[str, Any]) -> str:
         f"with a {duration} top-to-bottom reveal animation, centered at its native aspect ratio.</desc>"
         f'<defs><clipPath id="c"><rect x="{fmt(img_x)}" y="0" width="{fmt(img_w)}" '
         f'height="{fmt(img_h)}" rx="{fmt(rx)}"/></clipPath>'
-        f'<clipPath id="r"><rect x="{fmt(img_x)}" y="0" width="{fmt(img_w)}" height="{fmt(img_h)}">'
+        f'<clipPath id="r"><rect x="{fmt(img_x)}" y="0" width="{fmt(img_w)}" height="0">'
         f'<animate attributeName="height" values="0;{fmt(img_h)}" dur="{duration}" '
         f'calcMode="linear" fill="{fill}"/></rect></clipPath></defs>'
         f'<rect x="0" y="0" width="{canvas_w}" height="{canvas_h}" fill="{canvas}"/>'
