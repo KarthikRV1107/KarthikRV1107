@@ -46,7 +46,7 @@
 - **`identity.svg` (440 x 400):** 5-second stepped left-to-right character reveal over five lines (`Karthik R V`, `@KarthikRV1107`, two focus lines and `Ship fast. Build with purpose.`), using per-line `<clipPath>` animations and a `prefers-reduced-motion: reduce` static fallback.
 - **`stats.svg` (760 x 128):** Three-column summary strip — Contributions, Public repos, Active days — separated by vertical hairlines.
 - **`contributions.svg` (760 x 408):** Two-band ASCII calendar (27 week columns per band, 7 rows per band) with month markers and a five-level grayscale legend. Zero-contribution days render as `·` rather than blank cells so the calendar reads as a text art piece.
-- **`languages.svg` (760 x 376):** Ranked table of detected languages with proportional grayscale presence bars (`count / eligible repos`) and an overlap footnote.
+- **`languages.svg` (760 x 376):** Ranked table of detected languages with proportional grayscale presence bars (`count / owned public repos`, currently 9) and an overlap footnote.
 - **`engineering-philosophy.svg` (760 x 380):** Five numbered stages (Problem, System, Architecture, Implementation, Evaluation) connected by downward arrows, plus a dashed feedback loop labeled `continuous evaluation`; staggered fade-in with reduced-motion fallback.
 - **`profile-architecture.svg` (760 x 176):** Five horizontal pipeline stages with directional connectors and a footer describing the gated bot commit policy.
 - **`badges/*.svg` (34 px tall):** Monochrome pills with vendored Simple Icons (CC0-1.0) geometry and JetBrains Mono labels; text-only fallback when an icon is absent.

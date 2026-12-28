@@ -53,6 +53,21 @@
       "summary": "Full-stack music streaming web application with playlist management and seamless playback.",
       "url": "https://github.com/KarthikRV1107/wavely",
       "stack": ["JavaScript", "React"]
+    },
+    {
+      "id": "profile-readme",
+      "name": "KarthikRV1107 (Profile README)",
+      "summary": "Self-generating monochrome profile with live GitHub activity cards, a 365-day ASCII contribution calendar, animated diagrams and daily Actions updates.",
+      "url": "https://github.com/KarthikRV1107/KarthikRV1107",
+      "stack": ["Python", "GitHub Actions", "SVG"]
+    },
+    {
+      "id": "adaption-autoscientist",
+      "name": "adaption-autoscientist-challenge (ByteMe)",
+      "summary": "HackIndia ByteMe hackathon team repository for the Adaption Autoscientist $50,000 prize-pool challenge; associated Hugging Face release: Legal Document Simplifier Llama 4.",
+      "url": "https://github.com/KarthikRV1107/adaption-autoscientist-challenge-50000-prize-pool-byteme",
+      "extra_link": { "label": "Hugging Face model", "url": "https://huggingface.co/Karthikrv/Legal-Document-Simplifier-Llama4" },
+      "stack": ["Python", "LLM", "Hugging Face"]
     }
   ]
 }

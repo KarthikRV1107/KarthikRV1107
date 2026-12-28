@@ -75,13 +75,9 @@ def fetch_repos(username: str, token: str | None) -> list[dict[str, Any]]:
 
 
 def eligible_repos(repos: list[dict[str, Any]], profile_repo: str) -> list[dict[str, Any]]:
-    return [
-        repo
-        for repo in repos
-        if not repo.get("fork")
-        and not repo.get("private")
-        and repo["full_name"].lower() != profile_repo.lower()
-    ]
+    """All owned public repositories, including the profile repo and forks."""
+    del profile_repo  # retained in the signature for config compatibility
+    return [repo for repo in repos if not repo.get("private")]
 
 
 def graphql_contributions(username: str, token: str, days: int = 365) -> tuple[str, str, dict[str, int]]:
@@ -259,7 +255,7 @@ def compute_metrics(snapshot: dict[str, Any]) -> dict[str, Any]:
         repos,
         key=lambda r: (r.get("pushed_at") or "", r["full_name"].lower()),
         reverse=True,
-    )[:5]
+    )
     return {
         "start": start.isoformat(),
         "end": end.isoformat(),
@@ -314,11 +310,11 @@ def generate_stats(metrics: dict[str, Any], theme: dict[str, Any]) -> str:
     desc = (
         f"{metrics['contributions']} GitHub-reported contributions and {metrics['active_days']} active days "
         f"over the last 365 completed UTC days ({metrics['start']} to {metrics['end']}); "
-        f"{metrics['public_repos']} owned public non-fork repositories (profile excluded, archived included)."
+        f"{metrics['public_repos']} owned public repositories (profile, forks and archived included)."
     )
     columns = [
         (28, metrics["contributions"], "Contributions", "Last 365 completed UTC days"),
-        (281, metrics["public_repos"], "Public repos", "Owned, non-fork; profile excl."),
+        (281, metrics["public_repos"], "Public repos", "Owned public repositories"),
         (535, metrics["active_days"], "Active days", "Last 365 completed UTC days"),
     ]
     body = [card_base(760, 128, theme)]
@@ -448,15 +444,15 @@ def generate_languages(metrics: dict[str, Any], theme: dict[str, Any]) -> str:
     shown = languages[:8]
     extra = len(languages) - len(shown)
     desc = (
-        f"Detected language and file-type presence across {total_repos} eligible public non-fork "
-        f"repositories (profile excluded, archived included); counts overlap."
+        f"Detected language and file-type presence across {total_repos} owned public "
+        f"repositories (profile, forks and archived included); counts overlap."
     )
     body = [
         card_base(760, 376, theme),
         f'<text x="28" y="34" fill="{dark["text_primary"]}" font-size="12" font-weight="700">'
         "LANGUAGES ACROSS PROJECTS</text>",
         f'<text x="732" y="34" fill="{dark["text_secondary"]}" font-size="11" text-anchor="end">'
-        f"{total_repos} eligible public non-fork repos</text>",
+        f"{total_repos} owned public repos</text>",
         f'<line x1="28" y1="46" x2="732" y2="46" stroke="{dark["border"]}" stroke-width="1"/>',
         f'<text x="28" y="70" fill="{dark["text_muted"]}" font-size="10">Detected language</text>',
         f'<text x="218" y="70" fill="{dark["text_muted"]}" font-size="10">Repository presence</text>',
@@ -483,7 +479,7 @@ def generate_languages(metrics: dict[str, Any], theme: dict[str, Any]) -> str:
     body.append(f'<line x1="28" y1="338" x2="732" y2="338" stroke="{dark["border"]}" stroke-width="1"/>')
     body.append(
         f'<text x="28" y="356" fill="{dark["text_muted"]}" font-size="10">'
-        "Counts overlap · Owned public non-fork repos (profile excluded; includes archived).</text>"
+        "Counts overlap · All owned public repos (profile, forks and archived included).</text>"
     )
     return (
         card_open(760, 376, "Languages across projects for KarthikRV1107", desc, "lang-title lang-desc")
@@ -499,13 +495,17 @@ def short_date(value: str | None) -> str:
     return dt.datetime.fromisoformat(value.replace("Z", "+00:00")).strftime("%Y-%m-%d")
 
 
-def recent_markdown(metrics: dict[str, Any]) -> str:
+def recent_markdown(metrics: dict[str, Any], curated: dict[str, str] | None = None) -> str:
+    curated = curated or {}
     lines: list[str] = []
     for repo in metrics["recent"]:
         name = escape(repo["name"])
         url = repo["html_url"]
-        desc = escape((repo.get("description") or "No description provided.").strip())
-        lang = repo.get("language") or "—"
+        description = (repo.get("description") or "").strip()
+        if not description:
+            description = curated.get(repo["full_name"].lower()) or curated.get(repo["name"].lower())
+        desc = escape(description or "No description provided.")
+        lang = repo.get("language") or ("fork" if repo.get("fork") else "—")
         pushed = short_date(repo.get("pushed_at"))
         lines.append(
             f"- [{name}]({url}) — {desc} (`{escape(str(lang))}`, last push `{pushed}`)"
@@ -513,14 +513,14 @@ def recent_markdown(metrics: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def update_readme(metrics: dict[str, Any]) -> None:
+def update_readme(metrics: dict[str, Any], curated: dict[str, str] | None = None) -> None:
     text = README.read_text(encoding="utf-8")
     if START_MARKER not in text or END_MARKER not in text:
         raise RuntimeError("README.md is missing RECENT_DEVELOPMENT markers")
     replacement = (
         f"{START_MARKER}\n"
         "<!-- Managed by scripts/generate_profile.py; do not edit between markers. -->\n"
-        f"{recent_markdown(metrics)}\n"
+        f"{recent_markdown(metrics, curated)}\n"
         f"{END_MARKER}"
     )
     updated = re.sub(
@@ -543,6 +543,7 @@ def main() -> None:
 
     profile = load_json(CONFIG / "profile.json")
     theme = load_json(CONFIG / "theme.json")
+    projects = load_json(CONFIG / "projects.json")
     DYNAMIC.mkdir(parents=True, exist_ok=True)
 
     if args.data:
@@ -565,7 +566,11 @@ def main() -> None:
     for path, content in outputs:
         path.write_text(content, encoding="utf-8")
         print(f"wrote {path.relative_to(ROOT)} ({len(content)} bytes)")
-    update_readme(metrics)
+    curated = {}
+    for project in projects["projects"]:
+        slug = project["url"].rstrip("/").split("/")[-1].lower()
+        curated[slug] = project["summary"]
+    update_readme(metrics, curated)
     print(
         f"metrics: {metrics['contributions']} contributions, {metrics['active_days']} active days, "
         f"{metrics['public_repos']} repos, {len(metrics['languages'])} languages"

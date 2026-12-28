@@ -5,7 +5,7 @@
 ## Activity
 
 <p align="center">
-  <img src="assets/generated/dynamic/stats.svg" width="760" alt="Summary of GitHub-reported contributions, eligible public non-fork repositories, and active days over the last 365 completed UTC days" />
+  <img src="assets/generated/dynamic/stats.svg" width="760" alt="Summary of GitHub-reported contributions, all 9 owned public repositories, and active days over the last 365 completed UTC days" />
 </p>
 
 <p align="center">
@@ -13,10 +13,10 @@
 </p>
 
 <p align="center">
-  <img src="assets/generated/dynamic/languages.svg" width="760" alt="Detected language and file-type presence across eligible public non-fork repositories" />
+  <img src="assets/generated/dynamic/languages.svg" width="760" alt="Detected language and file-type presence across all 9 owned public repositories" />
 </p>
 
-Contributions and active days reflect GitHub-reported activity over the last 365 completed UTC days (including anonymized private counts where publicly visible). Repository and language metrics cover owned public non-fork repositories, excluding this profile repository and including archived projects; language presence counts overlap. See [Metrics and data scope](docs/metrics.md).
+Contributions and active days reflect GitHub-reported activity over the last 365 completed UTC days (including anonymized private counts where publicly visible). Repository and language metrics cover all 9 owned public repositories, including this profile repository, forks and archived projects; language presence counts overlap. See [Metrics and data scope](docs/metrics.md).
 
 ## About
 
@@ -64,6 +64,12 @@ For me, engineering is not just about making things work. It is about understand
 7. **[Wavely](https://github.com/KarthikRV1107/wavely)** — Full-stack music streaming web application with playlist management and seamless playback.<br>
    `JavaScript` — `React`
 
+8. **[KarthikRV1107 (Profile README)](https://github.com/KarthikRV1107/KarthikRV1107)** — Self-generating monochrome profile with live GitHub activity cards, a 365-day ASCII contribution calendar, animated diagrams and daily Actions updates.<br>
+   `Python` — `GitHub Actions` — `SVG`
+
+9. **[adaption-autoscientist-challenge (ByteMe)](https://github.com/KarthikRV1107/adaption-autoscientist-challenge-50000-prize-pool-byteme)** — HackIndia ByteMe hackathon team repository for the Adaption Autoscientist $50,000 prize-pool challenge; associated [Hugging Face release](https://huggingface.co/Karthikrv/Legal-Document-Simplifier-Llama4): Legal Document Simplifier Llama 4.<br>
+   `Python` — `LLM` — `Hugging Face`
+
 ## Technology Stack
 
 **Programming**<br>
@@ -102,16 +108,20 @@ See [Configuration](config/stack.json) for the curated technology catalogue and 
 
 ## Recent Public Development
 
-Recently pushed public repositories, ordered by last push.
+All 9 owned public repositories, ordered by last push.
 Additional development takes place in private repositories and is reflected in the contribution statistics where available.
 
 <!-- RECENT_DEVELOPMENT:START -->
 <!-- Managed by scripts/generate_profile.py; do not edit between markers. -->
-- [Low-Cost-Telehealth-Solution-for-Villages](https://github.com/KarthikRV1107/Low-Cost-Telehealth-Solution-for-Villages) — No description provided. (`Python`, last push `2026-10-23`)
+- [KarthikRV1107](https://github.com/KarthikRV1107/KarthikRV1107) — Self-generating monochrome profile with live GitHub activity cards, a 365-day ASCII contribution calendar, animated diagrams and daily Actions updates. (`Python`, last push `2026-12-28`)
+- [Low-Cost-Telehealth-Solution-for-Villages](https://github.com/KarthikRV1107/Low-Cost-Telehealth-Solution-for-Villages) — Low-cost, offline-first, low-bandwidth telehealth for rural villages: patient registration, vitals, red-flag triage, peer-to-peer consultations, store-and-forward cases and versioned offline sync. (`Python`, last push `2026-10-23`)
 - [wavely](https://github.com/KarthikRV1107/wavely) — A modern full-stack music streaming web application with playlist management, responsive UI, and seamless music playback. (`JavaScript`, last push `2026-10-19`)
 - [DevResume-AI](https://github.com/KarthikRV1107/DevResume-AI) — DevResume AI is an AI-powered tool that reconstructs coding context from unfinished projects by analyzing source code, detecting incomplete logic, identifying risks, and generating actionable next steps to help developers resume work faster. (`TypeScript`, last push `2026-09-18`)
 - [AI-Driven-Train-Induction-Planning-Scheduling-for-Kochi-Metro-Rail-Limited-KMRL-](https://github.com/KarthikRV1107/AI-Driven-Train-Induction-Planning-Scheduling-for-Kochi-Metro-Rail-Limited-KMRL-) — Smart India Hackathon 2025 (`Python`, last push `2026-07-16`)
+- [adaption-autoscientist-challenge-50000-prize-pool-byteme](https://github.com/KarthikRV1107/adaption-autoscientist-challenge-50000-prize-pool-byteme) — Hackathon team repository for ByteMe - [hackindia-team:adaption-autoscientist-challenge-50000-prize-pool:byteme] (`fork`, last push `2026-06-29`)
 - [Blogpost](https://github.com/KarthikRV1107/Blogpost) — Web development using PHP and mysql (`PHP`, last push `2026-04-17`)
+- [Aurora-Suite.ai](https://github.com/KarthikRV1107/Aurora-Suite.ai) — Aurora Suite is a futuristic AI-powered assistant platform that combines text generation, image analysis, and AI image creation within a sleek glassmorphic interface. It supports multimodal AI interactions through APIs while ensuring complete local-data privacy with encrypted LocalStorage-based authentication. (`TypeScript`, last push `2026-04-16`)
+- [openenv-codereview](https://github.com/KarthikRV1107/openenv-codereview) — Built for the Meta × Scaler OpenEnv Hackathon 2026 to explore how AI agents can assist in production incident management and cloud infrastructure operations. (`Python`, last push `2026-04-15`)
 <!-- RECENT_DEVELOPMENT:END -->
 
 ## How This Profile Works
