@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="400" viewBox="0 0 440 400" role="img" aria-labelledby="identity-title identity-desc">
+  <title id="identity-title">Karthik R V — @KarthikRV1107</title>
+  <desc id="identity-desc">Engineering identity panel for Karthik R V: Full Stack Developer, Cloud and DevOps Enthusiast. Ship fast. Think deep. Build with purpose.</desc>
+  <style>
+    .identity-static{display:none}
+    @media (prefers-reduced-motion: reduce){.identity-animated{display:none}.identity-static{display:inline}}
+  </style>
+  <defs>
+    <clipPath id="reveal-name" clipPathUnits="userSpaceOnUse"><rect x="24" y="76" width="408" height="60"><animate attributeName="width" begin="0s" dur="5s" values="0;22;44;66;88;110;132;154;176;198;220;242;264;408;408" keyTimes="0;0.02;0.04;0.06;0.08;0.10;0.12;0.14;0.16;0.18;0.20;0.22;0.24;0.26;1" calcMode="discrete" repeatCount="1" fill="freeze"/></rect></clipPath>
+    <clipPath id="reveal-alias" clipPathUnits="userSpaceOnUse"><rect x="24" y="138" width="408" height="32"><animate attributeName="width" begin="0s" dur="5s" values="0;17;34;51;68;85;102;119;136;153;170;187;204;408;408" keyTimes="0;0.27;0.29;0.31;0.33;0.35;0.37;0.39;0.41;0.43;0.45;0.47;0.49;0.51;1" calcMode="discrete" repeatCount="1" fill="freeze"/></rect></clipPath>
+    <clipPath id="reveal-role1" clipPathUnits="userSpaceOnUse"><rect x="24" y="190" width="408" height="28"><animate attributeName="width" begin="0s" dur="5s" values="0;10;20;30;40;50;60;70;80;90;100;110;120;130;140;150;160;170;180;190;200;210;220;408;408" keyTimes="0;0.52;0.532;0.544;0.556;0.568;0.58;0.592;0.604;0.616;0.628;0.64;0.652;0.664;0.676;0.688;0.70;0.712;0.724;0.736;0.748;0.76;0.772;0.784;1" calcMode="discrete" repeatCount="1" fill="freeze"/></rect></clipPath>
+    <clipPath id="reveal-role2" clipPathUnits="userSpaceOnUse"><rect x="24" y="218" width="408" height="28"><animate attributeName="width" begin="0s" dur="5s" values="0;12;24;36;48;60;72;84;96;108;120;132;144;156;168;180;192;204;216;228;240;252;264;408;408" keyTimes="0;0.79;0.80;0.81;0.82;0.83;0.84;0.85;0.86;0.87;0.88;0.89;0.90;0.91;0.92;0.93;0.94;0.95;0.96;0.97;0.98;0.99;0.995;1;1" calcMode="discrete" repeatCount="1" fill="freeze"/></rect></clipPath>
+    <clipPath id="reveal-tag" clipPathUnits="userSpaceOnUse"><rect x="24" y="292" width="408" height="28"><animate attributeName="width" begin="0s" dur="5s" values="0;18;36;54;72;90;108;126;144;162;180;198;216;234;252;270;288;306;324;342;360;378;408;408" keyTimes="0;0.80;0.81;0.82;0.83;0.84;0.85;0.86;0.87;0.88;0.89;0.90;0.91;0.92;0.93;0.94;0.95;0.96;0.97;0.98;0.99;0.995;1;1" calcMode="discrete" repeatCount="1" fill="freeze"/></rect></clipPath>
+    <g id="line-name"><text x="28" y="118" fill="#E8E8E8" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="36" font-weight="700" letter-spacing="1">KARTHIK R V</text></g>
+    <g id="line-alias"><text x="28" y="160" fill="#A0A0A0" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="20">@KarthikRV1107</text></g>
+    <g id="line-role1"><text x="28" y="210" fill="#A0A0A0" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="17">Full Stack Developer</text></g>
+    <g id="line-role2"><text x="28" y="238" fill="#A0A0A0" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="17">Cloud &amp; DevOps Enthusiast</text></g>
+    <g id="line-tag"><text x="28" y="310" fill="#E8E8E8" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="15">Ship fast. Think deep. Build with purpose.</text></g>
+  </defs>
+  <rect x="0" y="0" width="440" height="400" fill="#181818"/>
+  <line x1="28" y1="272" x2="412" y2="272" stroke="#505050" stroke-width="1"/>
+  <text x="28" y="50" fill="#606060" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2">01 / ENGINEERING IDENTITY</text>
+  <text x="28" y="366" fill="#606060" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1">INDIA · AI AGENTS · FULL STACK</text>
+  <g class="identity-animated">
+    <use href="#line-name" clip-path="url(#reveal-name)"/>
+    <use href="#line-alias" clip-path="url(#reveal-alias)"/>
+    <use href="#line-role1" clip-path="url(#reveal-role1)"/>
+    <use href="#line-role2" clip-path="url(#reveal-role2)"/>
+    <use href="#line-tag" clip-path="url(#reveal-tag)"/>
+  </g>
+  <g class="identity-static">
+    <use href="#line-name"/>
+    <use href="#line-alias"/>
+    <use href="#line-role1"/>
+    <use href="#line-role2"/>
+    <use href="#line-tag"/>
+  </g>
+</svg>
