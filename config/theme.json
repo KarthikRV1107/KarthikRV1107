@@ -3,6 +3,7 @@
   "status": "active",
   "portrait": {
     "source_path": "assets/source/portrait.svg",
+    "matched_source_path": "assets/source/portrait-matched.svg",
     "animated_path": "assets/generated/static/portrait-animated.svg",
     "expected_width": 960,
     "expected_height": 1200,
@@ -40,6 +41,6 @@
     "text_primary": "#E8E8E8",
     "text_secondary": "#A0A0A0",
     "divider": "#505050",
-    "duration_seconds": 5
+    "duration_seconds": 3
   }
 }

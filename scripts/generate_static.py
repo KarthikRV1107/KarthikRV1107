@@ -5,7 +5,8 @@ subsets from ``assets/fonts/`` (SIL OFL 1.1), and writes self-contained SVGs to
 ``assets/generated/static/``. No network access is required.
 
 Generated assets:
-  * assets/generated/static/identity.svg                 (440x400 typing reveal)
+  * assets/generated/static/portrait-animated.svg        (960x1200 portrait frame)
+  * assets/generated/static/identity.svg                 (440x400 word-by-word reveal)
   * assets/generated/static/engineering-philosophy.svg   (760x380 flow diagram)
   * assets/generated/static/profile-architecture.svg     (760x176 pipeline diagram)
   * assets/generated/static/badges/<slug>.svg            (34px icon pills)
@@ -27,9 +28,9 @@ CONFIG = ROOT / "config"
 STATIC = ROOT / "assets" / "generated" / "static"
 
 SERIF_FALLBACK = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-IDENTITY_DURATION = 5.0
 IDENTITY_ADVANCE = {40: 24.0, 22: 13.2, 18: 10.8}
 CLIP_X = 24
+TEXT_X = 28
 CLIP_MAX_WIDTH = 408
 CLIP_GEOMETRY = {40: (42, 58), 22: (23, 31), 18: (18, 26)}
 
@@ -98,19 +99,35 @@ def reduced_motion_css(prefix: str) -> str:
     )
 
 
-def typing_clip(line_id: str, text: str, y: int, size: int, start: float, end: float) -> str:
-    """Build a stepped character-reveal clipPath matching osctoss timing."""
+def word_reveal_clip(
+    line_id: str,
+    text: str,
+    y: int,
+    size: int,
+    start: float,
+    end: float,
+    duration: float,
+) -> str:
+    """Build a stepped word-by-word clipPath, paced to the portrait reveal."""
     advance = IDENTITY_ADVANCE[size]
     y_offset, height = CLIP_GEOMETRY[size]
-    count = len(text)
-    values = [0] + [round(advance * step, 1) for step in range(1, count + 1)] + [CLIP_MAX_WIDTH, CLIP_MAX_WIDTH]
-    key_times = [0] + [round(start + (end - start) * step / count, 6) for step in range(1, count + 1)] + [1]
+    words = text.split()
+    values = [0]
+    key_times = [0]
+    cumulative = 0
+    for index, word in enumerate(words):
+        cumulative += len(word)
+        values.append(round(min(CLIP_MAX_WIDTH, TEXT_X + cumulative * advance + 2), 1))
+        key_times.append(round(start + (end - start) * index / max(len(words) - 1, 1), 6))
+        cumulative += 1
+    values.append(CLIP_MAX_WIDTH)
+    key_times.append(1)
     vals = ";".join(fmt(v, 1) for v in values)
     times = ";".join(fmt(t, 6) for t in key_times)
     return (
         f'<clipPath id="clip-{line_id}" clipPathUnits="userSpaceOnUse">'
         f'<rect x="{CLIP_X}" y="{y - y_offset}" width="{CLIP_MAX_WIDTH}" height="{height}">'
-        f'<animate attributeName="width" begin="0s" dur="{fmt(IDENTITY_DURATION, 0)}s" '
+        f'<animate attributeName="width" begin="0s" dur="{fmt(duration, 0)}s" '
         f'values="{vals}" keyTimes="{times}" calcMode="discrete" repeatCount="1" fill="freeze"/>'
         f"</rect></clipPath>"
     )
@@ -120,6 +137,7 @@ def generate_identity(profile: dict[str, Any], theme: dict[str, Any]) -> str:
     owner = profile["owner"]
     ident = theme["identity"]
     width, height = ident["width_px"], ident["height_px"]
+    duration = float(ident["duration_seconds"])
     dark = theme["themes"]["dark"]
     focus_parts = [part.strip() for part in re.split(r"[|,]", owner["focus"]) if part.strip()]
     while len(focus_parts) < 2:
@@ -137,7 +155,7 @@ def generate_identity(profile: dict[str, Any], theme: dict[str, Any]) -> str:
     text_uses_animated: list[str] = []
     text_uses_static: list[str] = []
     for line_id, text, y, size, weight, fill, start, end in lines:
-        defs.append(typing_clip(line_id, text, y, size, start, end))
+        defs.append(word_reveal_clip(line_id, text, y, size, start, end, duration))
         defs.append(
             f'<text id="{line_id}" x="28" y="{y}" fill="{fill}" '
             f'font-family={quoteattr(SERIF_FALLBACK)} font-size="{size}" font-weight="{weight}">'
@@ -325,7 +343,8 @@ def generate_portrait(profile: dict[str, Any], theme: dict[str, Any]) -> str:
     height of the adjacent 440x400 identity card at width 320 px (320 + 440 = 760).
     """
     portrait = theme["portrait"]
-    source_path = ROOT / portrait["source_path"]
+    canvas = theme["themes"]["dark"]["canvas"]
+    source_path = ROOT / portrait["matched_source_path"]
     source = source_path.read_text(encoding="utf-8")
 
     data_uri = re.search(r'href="(data:image/[^"]+)"', source)
@@ -361,9 +380,9 @@ def generate_portrait(profile: dict[str, Any], theme: dict[str, Any]) -> str:
         f'<clipPath id="r"><rect x="{fmt(img_x)}" y="0" width="{fmt(img_w)}" height="{fmt(img_h)}">'
         f'<animate attributeName="height" values="{values}" dur="{duration}" '
         f'calcMode="{calc_mode}" fill="{fill}"/></rect></clipPath></defs>'
-        f'<rect x="0" y="0" width="{canvas_w}" height="{canvas_h}" fill="{theme["themes"]["dark"]["canvas"]}"/>'
+        f'<rect x="0" y="0" width="{canvas_w}" height="{canvas_h}" fill="{canvas}"/>'
         f'<g clip-path="url(#c)"><rect x="{fmt(img_x)}" y="0" width="{fmt(img_w)}" height="{fmt(img_h)}" '
-        f'fill="#0d1117"/><image x="{fmt(img_x)}" y="0" width="{fmt(img_w)}" height="{fmt(img_h)}" '
+        f'fill="{canvas}"/><image x="{fmt(img_x)}" y="0" width="{fmt(img_w)}" height="{fmt(img_h)}" '
         f'clip-path="url(#r)" href="{data_uri.group(1)}"/></g>'
         + (metadata.group(0) if metadata else "")
         + "</svg>\n"

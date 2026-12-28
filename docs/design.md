@@ -3,7 +3,7 @@
 ## Visual Principles
 
 - **Monochromatic and restrained:** Strict grayscale palette derived from the charcoal portrait. No colorful dashboards, gradients or animated confetti.
-- **760 px system:** Every content card is exactly 760 px wide and centered; the header pairs the 4:5 portrait frame at 320 x 400 with the 440 x 400 identity panel (320 + 440 = 760, both 400 px tall). The 2:3 source portrait is centered inside the frame without cropping or distortion.
+- **760 px system:** Every content card is exactly 760 px wide and centered; the header pairs the 4:5 portrait frame at 320 x 400 with the 440 x 400 identity panel (320 + 440 = 760, both 400 px tall) on the same `#181818` canvas. The 2:3 source portrait is centered inside the frame without cropping or distortion, and its flat backdrop is matched to `#181818` so the two cards read as one continuous surface.
 - **Identity hierarchy:** `Karthik R V` is primary and visibly dominant; `@KarthikRV1107` sits directly beneath as secondary identification.
 - **Fixed dark surface:** `#181818` canvas, `#1E1E1E` raised surfaces, `#30363D` hairline borders, `#E8E8E8` primary text, `#A0A0A0` secondary text, `#737373` muted text. This charcoal base is preserved in GitHub dark and light themes.
 - **Typography:** JetBrains Mono (SIL OFL 1.1) embedded as offline WOFF data URIs inside data cards and the identity panel so typography is identical in GitHub's image sandbox; monospace fallback stack for badges and diagrams.
@@ -42,8 +42,8 @@
 
 ## Implemented Cards
 
-- **`portrait-animated.svg` (960 x 1200, displayed 320 x 400):** Owner's 2:3 monochrome portrait centered uncropped on the `#181818` header canvas with its 3-second top-to-bottom reveal animation, generated from `assets/source/portrait.svg`.
-- **`identity.svg` (440 x 400):** 5-second stepped left-to-right character reveal over five lines (`Karthik R V`, `@KarthikRV1107`, two focus lines and `Ship fast. Build with purpose.`), using per-line `<clipPath>` animations and a `prefers-reduced-motion: reduce` static fallback.
+- **`portrait-animated.svg` (960 x 1200, displayed 320 x 400):** Owner's 2:3 monochrome portrait centered uncropped on the `#181818` header canvas with its 3-second top-to-bottom reveal animation, generated from the background-matched `assets/source/portrait-matched.svg`.
+- **`identity.svg` (440 x 400):** 3-second stepped **word-by-word** reveal over five lines (`Karthik R V`, `@KarthikRV1107`, two focus lines and `Ship fast. Build with purpose.`), paced to the portrait's 3-second animation using per-line `<clipPath>` animations at word boundaries, with a `prefers-reduced-motion: reduce` static fallback.
 - **`stats.svg` (760 x 128):** Three-column summary strip — Contributions, Public repos, Active days — separated by vertical hairlines.
 - **`contributions.svg` (760 x 408):** Two-band ASCII calendar (27 week columns per band, 7 rows per band) with month markers and a five-level grayscale legend. Zero-contribution days render as `·` rather than blank cells so the calendar reads as a text art piece.
 - **`languages.svg` (760 x 376):** Ranked table of detected languages with proportional grayscale presence bars (`count / owned public repos`, currently 9) and an overlap footnote.

@@ -115,6 +115,41 @@ def check_svgs(stack: dict[str, Any]) -> int:
     return len(svg_paths)
 
 
+def check_header(theme: dict[str, Any]) -> None:
+    """The header pair must share one canvas colour and one 3s reveal timeline."""
+    portrait = (ROOT / "assets/generated/static/portrait-animated.svg").read_text(encoding="utf-8")
+    identity = (ROOT / "assets/generated/static/identity.svg").read_text(encoding="utf-8")
+    canvas = theme["themes"]["dark"]["canvas"]
+    duration = f'{fmt_duration(theme["identity"]["duration_seconds"])}s'
+
+    if f'fill="{canvas}"' not in portrait or f'fill="{canvas}"' not in identity:
+        raise ValidationError(f"header cards must share canvas colour {canvas}")
+    if '#0d1117' in portrait:
+        raise ValidationError("portrait-animated.svg: stale dark backdrop (#0d1117)")
+
+    portrait_anim = re.search(r'<animate attributeName="height"[^>]+dur="([^"]+)"', portrait)
+    if not portrait_anim or portrait_anim.group(1) != duration:
+        raise ValidationError(f"portrait-animated.svg: expected {duration} reveal animation")
+
+    clips = re.findall(r'<animate attributeName="width"[^>]+>', identity)
+    if len(clips) != 5:
+        raise ValidationError(f"identity.svg: expected 5 word-reveal clips, found {len(clips)}")
+    for anim in clips:
+        if f'dur="{duration}"' not in anim:
+            raise ValidationError(f"identity.svg: reveal must last {duration}")
+        values = re.search(r'values="([^"]+)"', anim)
+        key_times = re.search(r'keyTimes="([^"]+)"', anim)
+        if not values or not key_times or len(values.group(1).split(";")) != len(key_times.group(1).split(";")):
+            raise ValidationError("identity.svg: values and keyTimes length mismatch")
+        times = [float(t) for t in key_times.group(1).split(";")]
+        if times != sorted(times) or times[0] != 0 or times[-1] != 1:
+            raise ValidationError("identity.svg: invalid keyTimes sequence")
+
+
+def fmt_duration(value: float | int) -> str:
+    return f"{value:g}"
+
+
 def check_readme() -> None:
     path = ROOT / "README.md"
     text = path.read_text(encoding="utf-8")
@@ -164,6 +199,7 @@ def main() -> None:
 
     configs = check_configs()
     svg_count = check_svgs(configs[5])
+    check_header(configs[1])
     check_readme()
     print(f"OK: {len(configs)} configs, {svg_count} SVG assets, README.md")
 

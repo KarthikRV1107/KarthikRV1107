@@ -41,14 +41,16 @@ class ConfigTests(unittest.TestCase):
     def test_portrait_matches_theme(self) -> None:
         theme = generate_static.load_json("theme.json")
         portrait = theme["portrait"]
-        source = (ROOT / portrait["source_path"]).read_text(encoding="utf-8")
+        matched = (ROOT / portrait["matched_source_path"]).read_text(encoding="utf-8")
         generated = (ROOT / "assets/generated/static/portrait-animated.svg").read_text(encoding="utf-8")
         root = ET.fromstring(generated)
         self.assertEqual(root.get("width"), str(portrait["expected_width"]))
         self.assertEqual(root.get("height"), str(portrait["expected_height"]))
-        self.assertIn('width="' + str(portrait["source_width"]) + '"', source)
-        self.assertIn('height="' + str(portrait["source_height"]) + '"', source)
-        self.assertIn(re.search(r'href="(data:image/[^"]+)"', source).group(1), generated)
+        self.assertIn('width="' + str(portrait["source_width"]) + '"', matched)
+        self.assertIn('height="' + str(portrait["source_height"]) + '"', matched)
+        self.assertIn(re.search(r'href="(data:image/[^"]+)"', matched).group(1), generated)
+        self.assertEqual(theme["themes"]["dark"]["canvas"], theme["identity"]["background"])
+        self.assertNotIn("#0d1117", generated)
         self.assertIn("<animate", generated)
 
 
@@ -74,6 +76,42 @@ class IdentityTests(unittest.TestCase):
             self.assertGreaterEqual(clips[line_id], size + 8, line_id)
         self.assertEqual(texts["line-focus-1"][1], "Full Stack Developer")
         self.assertEqual(html.unescape(texts["line-focus-2"][1]), "Cloud & DevOps Enthusiast")
+
+    def test_identity_reveals_word_by_word_in_sync_with_portrait(self) -> None:
+        theme = generate_static.load_json("theme.json")
+        profile = generate_static.load_json("profile.json")
+        identity = (ROOT / "assets/generated/static/identity.svg").read_text(encoding="utf-8")
+        portrait = (ROOT / "assets/generated/static/portrait-animated.svg").read_text(encoding="utf-8")
+        duration = f'{theme["identity"]["duration_seconds"]:g}s'
+        anim = re.search(r'<animate attributeName="height"[^>]+dur="([^"]+)"', portrait)
+        self.assertEqual(anim.group(1), duration)
+
+        lines = {
+            "line-name": profile["owner"]["primary_name"],
+            "line-alias": profile["owner"]["secondary_name"],
+            "line-focus-1": profile["owner"]["focus"].split(",")[0].strip(),
+            "line-focus-2": profile["owner"]["focus"].split(",")[1].strip(),
+            "line-tagline": profile["owner"]["tagline"],
+        }
+        clips = dict(
+            re.findall(
+                r'<clipPath id="clip-([^"]+)"[^>]*>.*?'
+                r'(<animate attributeName="width"[^>]+/>)',
+                identity,
+                re.DOTALL,
+            )
+        )
+        self.assertEqual(set(clips), set(lines))
+        for line_id, text in lines.items():
+            tag = clips[line_id]
+            self.assertIn(f'dur="{duration}"', tag)
+            values = re.search(r'values="([^"]+)"', tag).group(1).split(";")
+            key_times = [float(t) for t in re.search(r'keyTimes="([^"]+)"', tag).group(1).split(";")]
+            self.assertEqual(len(values), len(key_times))
+            self.assertEqual(len(values), len(text.split()) + 2, line_id)
+            self.assertEqual(key_times[0], 0)
+            self.assertEqual(key_times[-1], 1)
+            self.assertEqual(key_times, sorted(key_times))
 
 
 class GlyphTests(unittest.TestCase):
