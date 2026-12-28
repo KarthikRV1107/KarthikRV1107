@@ -55,13 +55,6 @@
       "stack": ["JavaScript", "React"]
     },
     {
-      "id": "profile-readme",
-      "name": "KarthikRV1107 (Profile README)",
-      "summary": "Self-generating monochrome profile with live GitHub activity cards, a 365-day ASCII contribution calendar, animated diagrams and daily Actions updates.",
-      "url": "https://github.com/KarthikRV1107/KarthikRV1107",
-      "stack": ["Python", "GitHub Actions", "SVG"]
-    },
-    {
       "id": "adaption-autoscientist",
       "name": "adaption-autoscientist-challenge (ByteMe)",
       "summary": "HackIndia ByteMe hackathon team repository for the Adaption Autoscientist $50,000 prize-pool challenge; associated Hugging Face release: Legal Document Simplifier Llama 4.",

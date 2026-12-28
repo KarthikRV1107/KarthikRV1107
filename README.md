@@ -64,10 +64,7 @@ For me, engineering is not just about making things work. It is about understand
 7. **[Wavely](https://github.com/KarthikRV1107/wavely)** — Full-stack music streaming web application with playlist management and seamless playback.<br>
    `JavaScript` — `React`
 
-8. **[KarthikRV1107 (Profile README)](https://github.com/KarthikRV1107/KarthikRV1107)** — Self-generating monochrome profile with live GitHub activity cards, a 365-day ASCII contribution calendar, animated diagrams and daily Actions updates.<br>
-   `Python` — `GitHub Actions` — `SVG`
-
-9. **[adaption-autoscientist-challenge (ByteMe)](https://github.com/KarthikRV1107/adaption-autoscientist-challenge-50000-prize-pool-byteme)** — HackIndia ByteMe hackathon team repository for the Adaption Autoscientist $50,000 prize-pool challenge; associated [Hugging Face release](https://huggingface.co/Karthikrv/Legal-Document-Simplifier-Llama4): Legal Document Simplifier Llama 4.<br>
+8. **[adaption-autoscientist-challenge (ByteMe)](https://github.com/KarthikRV1107/adaption-autoscientist-challenge-50000-prize-pool-byteme)** — HackIndia ByteMe hackathon team repository for the Adaption Autoscientist $50,000 prize-pool challenge; associated [Hugging Face release](https://huggingface.co/Karthikrv/Legal-Document-Simplifier-Llama4): Legal Document Simplifier Llama 4.<br>
    `Python` — `LLM` — `Hugging Face`
 
 ## Technology Stack
@@ -113,7 +110,7 @@ Additional development takes place in private repositories and is reflected in t
 
 <!-- RECENT_DEVELOPMENT:START -->
 <!-- Managed by scripts/generate_profile.py; do not edit between markers. -->
-- [KarthikRV1107](https://github.com/KarthikRV1107/KarthikRV1107) — Self-generating monochrome profile with live GitHub activity cards, a 365-day ASCII contribution calendar, animated diagrams and daily Actions updates. (`Python`, last push `2026-12-28`)
+- [KarthikRV1107](https://github.com/KarthikRV1107/KarthikRV1107) (`Python`, last push `2026-12-28`)
 - [Low-Cost-Telehealth-Solution-for-Villages](https://github.com/KarthikRV1107/Low-Cost-Telehealth-Solution-for-Villages) — Low-cost, offline-first, low-bandwidth telehealth for rural villages: patient registration, vitals, red-flag triage, peer-to-peer consultations, store-and-forward cases and versioned offline sync. (`Python`, last push `2026-10-23`)
 - [wavely](https://github.com/KarthikRV1107/wavely) — A modern full-stack music streaming web application with playlist management, responsive UI, and seamless music playback. (`JavaScript`, last push `2026-10-19`)
 - [DevResume-AI](https://github.com/KarthikRV1107/DevResume-AI) — DevResume AI is an AI-powered tool that reconstructs coding context from unfinished projects by analyzing source code, detecting incomplete logic, identifying risks, and generating actionable next steps to help developers resume work faster. (`TypeScript`, last push `2026-09-18`)

@@ -495,32 +495,44 @@ def short_date(value: str | None) -> str:
     return dt.datetime.fromisoformat(value.replace("Z", "+00:00")).strftime("%Y-%m-%d")
 
 
-def recent_markdown(metrics: dict[str, Any], curated: dict[str, str] | None = None) -> str:
+def recent_markdown(
+    metrics: dict[str, Any],
+    curated: dict[str, str] | None = None,
+    description_exclusions: set[str] | None = None,
+) -> str:
     curated = curated or {}
+    excluded = {name.lower() for name in (description_exclusions or set())}
     lines: list[str] = []
     for repo in metrics["recent"]:
         name = escape(repo["name"])
         url = repo["html_url"]
         description = (repo.get("description") or "").strip()
+        if repo.get("full_name", "").lower() in excluded or repo.get("name", "").lower() in excluded:
+            description = ""
         if not description:
             description = curated.get(repo["full_name"].lower()) or curated.get(repo["name"].lower())
-        desc = escape(description or "No description provided.")
         lang = repo.get("language") or ("fork" if repo.get("fork") else "—")
         pushed = short_date(repo.get("pushed_at"))
-        lines.append(
-            f"- [{name}]({url}) — {desc} (`{escape(str(lang))}`, last push `{pushed}`)"
-        )
+        line = f"- [{name}]({url})"
+        if description:
+            line += f" — {escape(description)}"
+        line += f" (`{escape(str(lang))}`, last push `{pushed}`)"
+        lines.append(line)
     return "\n".join(lines)
 
 
-def update_readme(metrics: dict[str, Any], curated: dict[str, str] | None = None) -> None:
+def update_readme(
+    metrics: dict[str, Any],
+    curated: dict[str, str] | None = None,
+    description_exclusions: set[str] | None = None,
+) -> None:
     text = README.read_text(encoding="utf-8")
     if START_MARKER not in text or END_MARKER not in text:
         raise RuntimeError("README.md is missing RECENT_DEVELOPMENT markers")
     replacement = (
         f"{START_MARKER}\n"
         "<!-- Managed by scripts/generate_profile.py; do not edit between markers. -->\n"
-        f"{recent_markdown(metrics, curated)}\n"
+        f"{recent_markdown(metrics, curated, description_exclusions)}\n"
         f"{END_MARKER}"
     )
     updated = re.sub(
@@ -570,7 +582,8 @@ def main() -> None:
     for project in projects["projects"]:
         slug = project["url"].rstrip("/").split("/")[-1].lower()
         curated[slug] = project["summary"]
-    update_readme(metrics, curated)
+    exclusions = set(profile.get("recent_block", {}).get("description_exclusions", []))
+    update_readme(metrics, curated, exclusions)
     print(
         f"metrics: {metrics['contributions']} contributions, {metrics['active_days']} active days, "
         f"{metrics['public_repos']} repos, {len(metrics['languages'])} languages"
