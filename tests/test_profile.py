@@ -51,75 +51,64 @@ class ConfigTests(unittest.TestCase):
         self.assertIn(re.search(r'href="(data:image/[^"]+)"', matched).group(1), generated)
         self.assertEqual(theme["themes"]["dark"]["canvas"], theme["identity"]["background"])
         self.assertNotIn("#0d1117", generated)
-        self.assertIn("<animate", generated)
+        self.assertNotIn("<animate", generated)
+        self.assertIn(".portrait-reveal{opacity:0;animation:portrait-reveal 2.5s ease-out forwards}", generated)
+        self.assertIn("@keyframes portrait-reveal{to{opacity:1}}", generated)
+        uri = re.search(r'href="data:image/[^;]+;base64,([^"]+)"', generated).group(1)
+        self.assertLessEqual(len(uri), 120_000)
 
 
 class IdentityTests(unittest.TestCase):
     def test_identity_clips_cover_text_and_focus_lines_split(self) -> None:
         svg = (ROOT / "assets/generated/static/identity.svg").read_text(encoding="utf-8")
         texts = {
-            m.group(1): (int(m.group(2)), m.group(3))
+            m.group(1): (int(m.group(2)), html.unescape(m.group(3)))
             for m in re.finditer(r'<text id="([^"]+)"[^>]*font-size="(\d+)"[^>]*>([^<]*)</text>', svg)
         }
-        clips = {
-            m.group(1): float(m.group(2))
-            for m in re.finditer(
-                r'<clipPath id="clip-([^"]+)"[^>]*><rect x="[^"]+" y="[^"]+" '
-                r'width="[^"]+" height="([^"]+)"',
-                svg,
-            )
-        }
+        animated = [
+            "".join(html.unescape(c) for c in re.findall(r'<tspan[^>]*>([^<]*)</tspan>', block))
+            for block in re.findall(r'<text x="28"[^>]*>(.*?)</text>', svg, re.DOTALL)
+        ]
         self.assertEqual(len(texts), 5)
-        self.assertEqual(len(clips), 5)
-        for line_id, (size, content) in texts.items():
-            self.assertTrue(content.strip(), line_id)
-            self.assertGreaterEqual(clips[line_id], size + 8, line_id)
+        self.assertEqual(len(animated), 5)
+        self.assertEqual([texts[k][1] for k in texts], animated)
         self.assertEqual(texts["line-focus-1"][1], "Full Stack Developer")
-        self.assertEqual(html.unescape(texts["line-focus-2"][1]), "Cloud & DevOps Enthusiast")
+        self.assertEqual(texts["line-focus-2"][1], "Cloud & DevOps Enthusiast")
 
     def test_identity_reveals_letter_by_letter_in_sync_with_portrait(self) -> None:
         theme = generate_static.load_json("theme.json")
         profile = generate_static.load_json("profile.json")
         identity = (ROOT / "assets/generated/static/identity.svg").read_text(encoding="utf-8")
         portrait = (ROOT / "assets/generated/static/portrait-animated.svg").read_text(encoding="utf-8")
-        duration = f'{theme["identity"]["duration_seconds"]:g}s'
-        self.assertIn('height="0"><animate attributeName="height"', portrait)
-        anim = re.search(r'<animate attributeName="height"[^>]+>', portrait).group(0)
-        self.assertIn(f'dur="{duration}"', anim)
-        self.assertIn('calcMode="linear"', anim)
+        seconds = float(theme["identity"]["duration_seconds"])
+        self.assertNotIn("<animate", identity)
+        self.assertNotIn("<animate", portrait)
+        self.assertIn(".identity-char{opacity:0;animation:identity-char 0.16s ease-out forwards}", identity)
+        self.assertIn("@keyframes identity-char{to{opacity:1}}", identity)
 
-        lines = {
-            "line-name": profile["owner"]["primary_name"],
-            "line-alias": profile["owner"]["secondary_name"],
-            "line-focus-1": profile["owner"]["focus"].split(",")[0].strip(),
-            "line-focus-2": profile["owner"]["focus"].split(",")[1].strip(),
-            "line-tagline": profile["owner"]["tagline"],
-        }
-        clips = dict(
-            re.findall(
-                r'<clipPath id="clip-([^"]+)"[^>]*>.*?'
-                r'(<animate attributeName="width"[^>]+/>)',
-                identity,
-                re.DOTALL,
-            )
-        )
-        self.assertEqual(set(clips), set(lines))
-        rects = dict(re.findall(r'<clipPath id="clip-([^"]+)"[^>]*>(<rect[^>]+>)', identity))
-        for line_id, text in lines.items():
-            self.assertIn('width="0"', rects[line_id])
-            tag = clips[line_id]
-            self.assertIn(f'dur="{duration}"', tag)
-            self.assertIn('calcMode="linear"', tag)
-            values = [float(v) for v in re.search(r'values="([^"]+)"', tag).group(1).split(";")]
-            key_times = [float(t) for t in re.search(r'keyTimes="([^"]+)"', tag).group(1).split(";")]
-            self.assertEqual(len(values), len(key_times))
-            self.assertEqual(len(values), len(text) + 3, line_id)
-            self.assertEqual(values[:2], [0, 0])
-            self.assertEqual(key_times[0], 0)
-            self.assertGreater(key_times[1], 0)
-            self.assertEqual(key_times[-1], 1)
-            self.assertEqual(key_times, sorted(key_times))
-            self.assertEqual(values, sorted(values))
+        lines = [
+            profile["owner"]["primary_name"],
+            profile["owner"]["secondary_name"],
+            profile["owner"]["focus"].split(",")[0].strip(),
+            profile["owner"]["focus"].split(",")[1].strip(),
+            profile["owner"]["tagline"],
+        ]
+        blocks = re.findall(r'<text x="28"[^>]*>(.*?)</text>', identity, re.DOTALL)
+        self.assertEqual(len(blocks), 5)
+        all_delays: list[float] = []
+        for expected, block in zip(lines, blocks):
+            spans = re.findall(r'<tspan class="identity-char" style="animation-delay:([0-9.]+)s">([^<]*)</tspan>', block)
+            self.assertEqual("".join(html.unescape(c) for _, c in spans), expected)
+            delays = [float(d) for d, _ in spans]
+            self.assertEqual(delays, sorted(delays))
+            self.assertGreater(len(set(delays)), 1)
+            all_delays.extend(delays)
+        self.assertGreater(all_delays[0], 0)
+        self.assertEqual(all_delays, sorted(all_delays))
+        self.assertLessEqual(all_delays[-1], seconds)
+        self.assertEqual(len(all_delays), sum(len(line) for line in lines))
+        fade = float(re.search(r'animation:portrait-reveal ([0-9.]+)s', portrait).group(1))
+        self.assertLessEqual(fade, seconds)
 
 
 class GlyphTests(unittest.TestCase):

@@ -28,11 +28,7 @@ CONFIG = ROOT / "config"
 STATIC = ROOT / "assets" / "generated" / "static"
 
 SERIF_FALLBACK = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-IDENTITY_ADVANCE = {40: 24.0, 22: 13.2, 18: 10.8}
-CLIP_X = 24
 TEXT_X = 28
-CLIP_MAX_WIDTH = 408
-CLIP_GEOMETRY = {40: (42, 58), 22: (23, 31), 18: (18, 26)}
 
 
 def load_json(name: str) -> dict[str, Any]:
@@ -99,38 +95,15 @@ def reduced_motion_css(prefix: str) -> str:
     )
 
 
-def letter_reveal_clip(
-    line_id: str,
-    text: str,
-    y: int,
-    size: int,
-    start: float,
-    end: float,
-    duration: float,
-) -> str:
-    """Build a smooth letter-by-letter clipPath paced to the portrait reveal.
-
-    Starts at width 0 so no fully revealed frame can flash before SMIL begins;
-    ``values`` and ``keyTimes`` have identical lengths and linear interpolation
-    glides continuously from one character boundary to the next.
-    """
-    advance = IDENTITY_ADVANCE[size]
-    y_offset, height = CLIP_GEOMETRY[size]
-    count = len(text)
-    values = [0, 0] + [round(min(CLIP_MAX_WIDTH, TEXT_X + step * advance + 2), 1) for step in range(1, count + 1)] + [CLIP_MAX_WIDTH]
-    key_times = [0, start] + [round(start + (end - start) * step / count, 6) for step in range(1, count + 1)] + [1]
-    vals = ";".join(fmt(v, 1) for v in values)
-    times = ";".join(fmt(t, 6) for t in key_times)
-    return (
-        f'<clipPath id="clip-{line_id}" clipPathUnits="userSpaceOnUse">'
-        f'<rect x="{CLIP_X}" y="{y - y_offset}" width="0" height="{height}">'
-        f'<animate attributeName="width" begin="0s" dur="{fmt(duration, 0)}s" '
-        f'values="{vals}" keyTimes="{times}" calcMode="linear" repeatCount="1" fill="freeze"/>'
-        f"</rect></clipPath>"
-    )
+CHAR_FADE_SECONDS = 0.16
 
 
 def generate_identity(profile: dict[str, Any], theme: dict[str, Any]) -> str:
+    """Reveal each character with a CSS opacity animation (no SMIL clip geometry).
+
+    Character delays span the shared 5-second timeline, starting blank at t=0 and
+    fading in sequentially so the header is smooth and never starts mid-word.
+    """
     owner = profile["owner"]
     ident = theme["identity"]
     width, height = ident["width_px"], ident["height_px"]
@@ -149,19 +122,33 @@ def generate_identity(profile: dict[str, Any], theme: dict[str, Any]) -> str:
     ]
 
     defs: list[str] = []
-    text_uses_animated: list[str] = []
-    text_uses_static: list[str] = []
+    animated_lines: list[str] = []
+    static_lines: list[str] = []
     for line_id, text, y, size, weight, fill, start, end in lines:
-        defs.append(letter_reveal_clip(line_id, text, y, size, start, end, duration))
-        defs.append(
-            f'<text id="{line_id}" x="28" y="{y}" fill="{fill}" '
-            f'font-family={quoteattr(SERIF_FALLBACK)} font-size="{size}" font-weight="{weight}">'
-            f"{escape(text)}</text>"
+        attrs = (
+            f'x="{TEXT_X}" y="{y}" fill="{fill}" '
+            f'font-family={quoteattr(SERIF_FALLBACK)} font-size="{size}" '
+            f'font-weight="{weight}" xml:space="preserve"'
         )
-        text_uses_animated.append(f'<use href="#{line_id}" clip-path="url(#clip-{line_id})"/>')
-        text_uses_static.append(f'<use href="#{line_id}"/>')
+        defs.append(f'<text id="{line_id}" {attrs}>{escape(text)}</text>')
+        static_lines.append(f'<use href="#{line_id}"/>')
+        count = max(len(text), 1)
+        spans: list[str] = []
+        for index, char in enumerate(text):
+            delay = duration * (start + (end - start) * index / count)
+            spans.append(
+                f'<tspan class="identity-char" style="animation-delay:{fmt(delay, 3)}s">'
+                f"{escape(char)}</tspan>"
+            )
+        animated_lines.append(f"<text {attrs}>{''.join(spans)}</text>")
 
-    style = font_face_css(theme) + reduced_motion_css("identity")
+    style = (
+        font_face_css(theme)
+        + f".identity-char{{opacity:0;animation:identity-char {fmt(CHAR_FADE_SECONDS, 2)}s ease-out forwards}}"
+        + "@keyframes identity-char{to{opacity:1}}"
+        + reduced_motion_css("identity")
+        + "@media (prefers-reduced-motion:reduce){.identity-char{opacity:1;animation:none}}"
+    )
     return (
         svg_open(
             width,
@@ -174,8 +161,8 @@ def generate_identity(profile: dict[str, Any], theme: dict[str, Any]) -> str:
         + f"<defs>{''.join(defs)}</defs>"
         + f'<rect x="0" y="0" width="{width}" height="{height}" fill="{ident["background"]}"/>'
         + f'<line x1="28" y1="274" x2="412" y2="274" stroke="{ident["divider"]}" stroke-width="1"/>'
-        + f'<g class="identity-animated">{"".join(text_uses_animated)}</g>'
-        + f'<g class="identity-static">{"".join(text_uses_static)}</g>'
+        + f'<g class="identity-animated">{"".join(animated_lines)}</g>'
+        + f'<g class="identity-static">{"".join(static_lines)}</g>'
         + "</svg>\n"
     )
 
@@ -345,15 +332,9 @@ def generate_portrait(profile: dict[str, Any], theme: dict[str, Any]) -> str:
     source = source_path.read_text(encoding="utf-8")
 
     data_uri = re.search(r'href="(data:image/[^"]+)"', source)
-    animate = re.search(
-        r'<clipPath id="r">.*?<animate attributeName="height" values="([^"]+)"'
-        r' dur="([^"]+)" calcMode="([^"]+)" fill="([^"]+)"',
-        source,
-        re.DOTALL,
-    )
     metadata = re.search(r"<metadata>.*?</metadata>", source, re.DOTALL)
-    if not data_uri or not animate:
-        raise ValueError("source portrait is missing embedded image data or reveal animation")
+    if not data_uri:
+        raise ValueError("source portrait is missing embedded image data")
 
     canvas_w, canvas_h = portrait["expected_width"], portrait["expected_height"]
     source_w, source_h = portrait["source_width"], portrait["source_height"]
@@ -361,26 +342,31 @@ def generate_portrait(profile: dict[str, Any], theme: dict[str, Any]) -> str:
     img_w, img_h = round(source_w * scale, 2), float(canvas_h)
     img_x = round((canvas_w - img_w) / 2, 2)
     rx = round(18 * scale, 2)
-    fill = animate.group(4)
     duration = f"{fmt(float(theme['identity']['duration_seconds']), 0)}s"
     title = f"{profile['owner']['primary_name']}, monochrome illustrated portrait"
 
+    # Opacity-only animation: compositor-friendly (no clip-path or SMIL geometry
+    # recomputation over the embedded JPEG), so it stays smooth on GitHub.
+    fade = f"{fmt(float(theme['identity']['duration_seconds']) * 0.5, 1)}s"
+    style = (
+        f".portrait-reveal{{opacity:0;animation:portrait-reveal {fade} ease-out forwards}}"
+        "@keyframes portrait-reveal{to{opacity:1}}"
+        "@media (prefers-reduced-motion:reduce){.portrait-reveal{opacity:1;animation:none}}"
+    )
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:c2pa="http://c2pa.org/manifest" '
         f'width="{canvas_w}" height="{canvas_h}" viewBox="0 0 {canvas_w} {canvas_h}" '
         f'role="img" aria-label={quoteattr(title)}>'
         f"<title>{escape(title)}</title>"
         f"<desc>Monochrome illustrated portrait of {escape(profile['owner']['primary_name'])} "
-        f"with a {duration} top-to-bottom reveal animation, centered at its native aspect ratio.</desc>"
+        f"with a {fade} CSS fade-in animation, centered at its native aspect ratio.</desc>"
+        f"<style>{style}</style>"
         f'<defs><clipPath id="c"><rect x="{fmt(img_x)}" y="0" width="{fmt(img_w)}" '
-        f'height="{fmt(img_h)}" rx="{fmt(rx)}"/></clipPath>'
-        f'<clipPath id="r"><rect x="{fmt(img_x)}" y="0" width="{fmt(img_w)}" height="0">'
-        f'<animate attributeName="height" values="0;{fmt(img_h)}" dur="{duration}" '
-        f'calcMode="linear" fill="{fill}"/></rect></clipPath></defs>'
+        f'height="{fmt(img_h)}" rx="{fmt(rx)}"/></clipPath></defs>'
         f'<rect x="0" y="0" width="{canvas_w}" height="{canvas_h}" fill="{canvas}"/>'
         f'<g clip-path="url(#c)"><rect x="{fmt(img_x)}" y="0" width="{fmt(img_w)}" height="{fmt(img_h)}" '
-        f'fill="{canvas}"/><image x="{fmt(img_x)}" y="0" width="{fmt(img_w)}" height="{fmt(img_h)}" '
-        f'clip-path="url(#r)" href="{data_uri.group(1)}"/></g>'
+        f'fill="{canvas}"/><image class="portrait-reveal" x="{fmt(img_x)}" y="0" '
+        f'width="{fmt(img_w)}" height="{fmt(img_h)}" href="{data_uri.group(1)}"/></g>'
         + (metadata.group(0) if metadata else "")
         + "</svg>\n"
     )

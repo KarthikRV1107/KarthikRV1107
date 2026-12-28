@@ -1,10 +1,11 @@
-"""Recolour the portrait's flat backdrop to the #181818 card canvas.
+"""Recolour the portrait's flat backdrop to the #181818 card canvas and downscale.
 
 Developer utility (requires Pillow). Reads the immutable owner artwork
 ``assets/source/portrait.svg`` and writes ``assets/source/portrait-matched.svg``
 with only the contiguous JPEG background (flood-filled from the image border)
-and the backing rectangle changed to the theme canvas colour. The portrait
-subject and the 3-second reveal animation are untouched.
+and the backing rectangle changed to the theme canvas colour. The embedded JPEG
+is then resized to 640x960 (still >2x its 267x400 rendered size) so the SVG
+decodes quickly and its CSS reveal stays smooth on GitHub.
 
 ``scripts/generate_static.py`` consumes ``portrait-matched.svg`` directly, so
 CI needs no image libraries and regeneration stays byte-for-byte deterministic.
@@ -23,6 +24,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 TOLERANCE = 16
+JPEG_SIZE = (640, 960)
 
 
 def match_background(data: bytes, target: tuple[int, int, int]) -> bytes:
@@ -55,6 +57,7 @@ def match_background(data: bytes, target: tuple[int, int, int]) -> bytes:
                 seen[ny * width + nx] = 1
                 queue.append((nx, ny))
 
+    image = image.resize(JPEG_SIZE, Image.Resampling.LANCZOS)
     output = io.BytesIO()
     image.save(output, format="JPEG", quality=85, subsampling=0, optimize=True)
     return output.getvalue()

@@ -127,36 +127,29 @@ def check_header(theme: dict[str, Any]) -> None:
     if '#0d1117' in portrait:
         raise ValidationError("portrait-animated.svg: stale dark backdrop (#0d1117)")
 
-    portrait_clip = re.search(r'<clipPath id="r"><rect[^>]+>', portrait)
-    portrait_anim = re.search(r'<animate attributeName="height"[^>]+>', portrait)
-    if (
-        not portrait_clip
-        or 'height="0"' not in portrait_clip.group(0)
-        or not portrait_anim
-        or f'dur="{duration}"' not in portrait_anim.group(0)
-        or 'calcMode="linear"' not in portrait_anim.group(0)
-    ):
-        raise ValidationError(f"portrait-animated.svg: expected smooth linear {duration} reveal starting at 0")
+    seconds = float(theme["identity"]["duration_seconds"])
+    fade = f"{seconds * 0.5:g}s"
+    if "<animate" in portrait or "<animate" in identity:
+        raise ValidationError("header cards must use CSS animations, not SMIL geometry animation")
+    if f".portrait-reveal{{opacity:0;animation:portrait-reveal {fade} ease-out forwards}}" not in portrait:
+        raise ValidationError(f"portrait-animated.svg: expected CSS opacity fade-in over {fade}")
+    if "@keyframes portrait-reveal{to{opacity:1}}" not in portrait:
+        raise ValidationError("portrait-animated.svg: missing portrait-reveal keyframes")
+    embedded = re.search(r'href="data:image/[^;]+;base64,([^"]+)"', portrait)
+    if not embedded or len(embedded.group(1)) > 120_000:
+        raise ValidationError("portrait-animated.svg: embedded portrait is missing or too large (>90 KB)")
 
-    clip_rects = re.findall(r'<clipPath id="clip-[^"]+"[^>]*><rect[^>]+>', identity)
-    clips = re.findall(r'<animate attributeName="width"[^>]+>', identity)
-    if len(clips) != 5 or len(clip_rects) != 5:
-        raise ValidationError(f"identity.svg: expected 5 letter-reveal clips, found {len(clips)}")
-    for rect, anim in zip(clip_rects, clips):
-        if 'width="0"' not in rect:
-            raise ValidationError("identity.svg: reveal clips must start at width 0")
-        if f'dur="{duration}"' not in anim or 'calcMode="linear"' not in anim:
-            raise ValidationError(f"identity.svg: letter reveal must interpolate smoothly over {duration}")
-        values = re.search(r'values="([^"]+)"', anim)
-        key_times = re.search(r'keyTimes="([^"]+)"', anim)
-        if not values or not key_times or len(values.group(1).split(";")) != len(key_times.group(1).split(";")):
-            raise ValidationError("identity.svg: values and keyTimes length mismatch")
-        widths = [float(v) for v in values.group(1).split(";")]
-        times = [float(t) for t in key_times.group(1).split(";")]
-        if times != sorted(times) or times[0] != 0 or times[-1] != 1:
-            raise ValidationError("identity.svg: invalid keyTimes sequence")
-        if widths[0] != 0 or widths[1] != 0 or times[1] <= 0:
-            raise ValidationError("identity.svg: each line must hold blank until its start time")
+    if ".identity-char{opacity:0;animation:identity-char 0.16s ease-out forwards}" not in identity:
+        raise ValidationError("identity.svg: expected per-character CSS opacity animation")
+    if "@keyframes identity-char{to{opacity:1}}" not in identity:
+        raise ValidationError("identity.svg: missing identity-char keyframes")
+    if len(re.findall(r'<text x="28"', identity)) != 5:
+        raise ValidationError("identity.svg: expected 5 animated text lines")
+    delays = [float(d) for d in re.findall(r'style="animation-delay:([0-9.]+)s"', identity)]
+    if len(delays) < 50 or delays[0] <= 0 or delays != sorted(delays) or delays[-1] > seconds:
+        raise ValidationError(f"identity.svg: character delays must start blank and finish within {duration}")
+    if '<g class="identity-static">' not in identity or '<g class="identity-animated">' not in identity:
+        raise ValidationError("identity.svg: missing reduced-motion groups")
 
 
 def fmt_duration(value: float | int) -> str:
