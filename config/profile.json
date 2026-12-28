@@ -17,9 +17,6 @@
     { "id": "kaggle", "label": "Kaggle", "url": "https://www.kaggle.com/karthikrv1107" },
     { "id": "instagram", "label": "Instagram", "url": "https://www.instagram.com/mr._karthik_rv/" }
   ],
-  "recent_block": {
-    "description_exclusions": ["KarthikRV1107/KarthikRV1107"]
-  },
   "about": {
     "published_text": "About section in README.md is manually curated and human-controlled."
   }

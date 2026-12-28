@@ -163,36 +163,31 @@ class StaticGenerationTests(unittest.TestCase):
 
 
 class ValidationTests(unittest.TestCase):
-    def test_profile_repo_description_is_omitted(self) -> None:
+    def test_profile_repo_excluded_and_total_repos_is_eight(self) -> None:
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         projects = (ROOT / "config/projects.json").read_text(encoding="utf-8")
         sentence = "Self-generating monochrome profile with live GitHub activity cards"
         self.assertNotIn(sentence, readme)
         self.assertNotIn(sentence, projects)
+        self.assertNotIn("9 owned", readme)
+        self.assertIn("all 8 owned public repositories", readme)
         start, end = readme.index("<!-- RECENT_DEVELOPMENT:START -->"), readme.index("<!-- RECENT_DEVELOPMENT:END -->")
         block = readme[start:end]
-        self.assertEqual(len(re.findall(r"^- \[", block, re.MULTILINE)), 9)
-        self.assertIn("- [KarthikRV1107](https://github.com/KarthikRV1107/KarthikRV1107) (`", block)
-        exclusions = set(
-            generate_profile.load_json(generate_profile.CONFIG / "profile.json")
-            .get("recent_block", {})
-            .get("description_exclusions", [])
+        self.assertEqual(len(re.findall(r"^- \[", block, re.MULTILINE)), 8)
+        self.assertNotIn("- [KarthikRV1107](", block)
+        for card in ("stats.svg", "languages.svg"):
+            svg = (ROOT / "assets/generated/dynamic" / card).read_text(encoding="utf-8")
+            self.assertIn("8 owned public repositories", svg)
+            self.assertNotIn("9 owned public repositories", svg)
+        sample = [
+            {"full_name": "KarthikRV1107/KarthikRV1107", "private": False},
+            {"full_name": "KarthikRV1107/wavely", "private": False},
+            {"full_name": "KarthikRV1107/secret", "private": True},
+        ]
+        self.assertEqual(
+            generate_profile.eligible_repos(sample, "KarthikRV1107/KarthikRV1107"),
+            [sample[1]],
         )
-        metrics = {
-            "recent": [
-                {
-                    "name": "KarthikRV1107",
-                    "full_name": "KarthikRV1107/KarthikRV1107",
-                    "html_url": "https://github.com/KarthikRV1107/KarthikRV1107",
-                    "description": sentence,
-                    "language": "Python",
-                    "pushed_at": "2026-12-28T00:00:00Z",
-                }
-            ]
-        }
-        rendered = generate_profile.recent_markdown(metrics, {}, exclusions)
-        self.assertNotIn(sentence, rendered)
-        self.assertIn("- [KarthikRV1107](https://github.com/KarthikRV1107/KarthikRV1107) (`Python`", rendered)
 
     def test_repository_passes_validation(self) -> None:
         validate.ROOT = ROOT

@@ -5,7 +5,7 @@
 ## Activity
 
 <p align="center">
-  <img src="assets/generated/dynamic/stats.svg" width="760" alt="Summary of GitHub-reported contributions, all 9 owned public repositories, and active days over the last 365 completed UTC days" />
+  <img src="assets/generated/dynamic/stats.svg" width="760" alt="Summary of GitHub-reported contributions, all 8 owned public repositories, and active days over the last 365 completed UTC days" />
 </p>
 
 <p align="center">
@@ -13,10 +13,10 @@
 </p>
 
 <p align="center">
-  <img src="assets/generated/dynamic/languages.svg" width="760" alt="Detected language and file-type presence across all 9 owned public repositories" />
+  <img src="assets/generated/dynamic/languages.svg" width="760" alt="Detected language and file-type presence across all 8 owned public repositories" />
 </p>
 
-Contributions and active days reflect GitHub-reported activity over the last 365 completed UTC days (including anonymized private counts where publicly visible). Repository and language metrics cover all 9 owned public repositories, including this profile repository, forks and archived projects; language presence counts overlap. See [Metrics and data scope](docs/metrics.md).
+Contributions and active days reflect GitHub-reported activity over the last 365 completed UTC days (including anonymized private counts where publicly visible). Repository and language metrics cover all 8 owned public repositories, including forks and archived projects, excluding this profile repository; language presence counts overlap. See [Metrics and data scope](docs/metrics.md).
 
 ## About
 
@@ -105,12 +105,11 @@ See [Configuration](config/stack.json) for the curated technology catalogue and 
 
 ## Recent Public Development
 
-All 9 owned public repositories, ordered by last push.
+All 8 owned public repositories, ordered by last push.
 Additional development takes place in private repositories and is reflected in the contribution statistics where available.
 
 <!-- RECENT_DEVELOPMENT:START -->
 <!-- Managed by scripts/generate_profile.py; do not edit between markers. -->
-- [KarthikRV1107](https://github.com/KarthikRV1107/KarthikRV1107) (`Python`, last push `2026-12-28`)
 - [Low-Cost-Telehealth-Solution-for-Villages](https://github.com/KarthikRV1107/Low-Cost-Telehealth-Solution-for-Villages) — Low-cost, offline-first, low-bandwidth telehealth for rural villages: patient registration, vitals, red-flag triage, peer-to-peer consultations, store-and-forward cases and versioned offline sync. (`Python`, last push `2026-10-23`)
 - [wavely](https://github.com/KarthikRV1107/wavely) — A modern full-stack music streaming web application with playlist management, responsive UI, and seamless music playback. (`JavaScript`, last push `2026-10-19`)
 - [DevResume-AI](https://github.com/KarthikRV1107/DevResume-AI) — DevResume AI is an AI-powered tool that reconstructs coding context from unfinished projects by analyzing source code, detecting incomplete logic, identifying risks, and generating actionable next steps to help developers resume work faster. (`TypeScript`, last push `2026-09-18`)

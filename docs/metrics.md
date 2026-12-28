@@ -12,7 +12,7 @@ All numbers shown in `assets/generated/dynamic/` are derived from public GitHub 
 | Card | Metric | Definition | Source |
 | --- | --- | --- | --- |
 | `stats.svg` | Contributions | Sum of daily contribution counts in the 365-day UTC window, including anonymized private contributions where publicly visible | GraphQL `contributionsCollection`, or public contribution calendar HTML fallback |
-| `stats.svg` | Public repos | All owned public repositories (currently 9), including this profile repository, forks and archived projects | REST `/users/{login}/repos` |
+| `stats.svg` | Public repos | Owned public repositories excluding the profile README repo (currently 8), including forks and archived projects | REST `/users/{login}/repos` |
 | `stats.svg` | Active days | Days in the window with `contributionCount > 0` | Same as Contributions |
 | `contributions.svg` | Intensity glyph | `·` = 0, `:` = 1-2, `+` = 3-5, `*` = 6-9, `#` = 10+ contributions | Daily counts above |
 | `languages.svg` | Repository presence | Number of public repos in which a language or file type was detected; counts overlap | GraphQL `repository.languages` or REST `/repos/{owner}/{repo}/languages` |
@@ -26,7 +26,7 @@ All numbers shown in `assets/generated/dynamic/` are derived from public GitHub 
 
 ## Exclusions and Caveats
 
-- Private repositories (as *repository* entries) are excluded. Forks and this profile repository are included in repository, language and Recent Public Development counts so all 9 public repositories are represented.
+- Private repositories (as *repository* entries) and the profile README repository are excluded. Forks and archived projects are included in repository, language and Recent Public Development counts so all 8 remaining public repositories are represented.
 - Private *contribution activity* may still be included in the contribution total because GitHub reports anonymized private counts in the calendar where publicly visible.
 - Language presence counts overlap because most repositories contain multiple languages/file types; bars are scaled by `count / eligible_repos`, not by percentage of bytes.
 - Repository descriptions and push dates in Recent Public Development reflect GitHub's public metadata at generation time.
