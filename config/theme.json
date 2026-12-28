@@ -5,8 +5,8 @@
     "source_path": "assets/source/portrait.svg",
     "animated_path": "assets/generated/static/portrait-animated.svg",
     "expected_width": 960,
-    "expected_height": 1200,
-    "display": { "desktop_width_px": 320, "desktop_height_px": 400 },
+    "expected_height": 1440,
+    "display": { "desktop_width_px": 267, "desktop_height_px": 400 },
     "palette": { "base": "#181818", "shadows": "#505050", "midtones": "#A0A0A0", "highlights": "#E8E8E8" }
   },
   "themes": {

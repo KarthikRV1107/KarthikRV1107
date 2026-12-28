@@ -36,6 +36,17 @@ class ConfigTests(unittest.TestCase):
         slugs = {t["slug"] for group in stack["groups"] for t in group["technologies"]}
         self.assertTrue(slugs.issubset(set(icons) | {"groq"}))
 
+    def test_portrait_matches_theme(self) -> None:
+        theme = generate_static.load_json("theme.json")
+        portrait = theme["portrait"]
+        root = ET.parse(ROOT / "assets/generated/static/portrait-animated.svg").getroot()
+        self.assertEqual(root.get("width"), str(portrait["expected_width"]))
+        self.assertEqual(root.get("height"), str(portrait["expected_height"]))
+        self.assertEqual(
+            (ROOT / "assets/source/portrait.svg").read_bytes(),
+            (ROOT / "assets/generated/static/portrait-animated.svg").read_bytes(),
+        )
+
 
 class GlyphTests(unittest.TestCase):
     def test_intensity_levels(self) -> None:

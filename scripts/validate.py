@@ -17,7 +17,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 SVG_NS = "{http://www.w3.org/2000/svg}"
 EXPECTED_DIMENSIONS = {
-    "assets/generated/static/portrait-animated.svg": ("960", "1200"),
+    "assets/generated/static/portrait-animated.svg": ("960", "1440"),
     "assets/generated/static/identity.svg": ("440", "400"),
     "assets/generated/static/engineering-philosophy.svg": ("760", "380"),
     "assets/generated/static/profile-architecture.svg": ("760", "176"),

@@ -3,7 +3,7 @@
 ## Visual Principles
 
 - **Monochromatic and restrained:** Strict grayscale palette derived from the charcoal portrait. No colorful dashboards, gradients or animated confetti.
-- **760 px system:** Every content card is exactly 760 px wide and centered; the header pairs a 320 px portrait with a 440 px identity panel (320 + 440 = 760, both 400 px tall).
+- **760 px cards:** Every content card is exactly 760 px wide and centered; the header pairs the 2:3 portrait at 267 x 400 with the 440 x 400 identity panel so both share an exact 400 px height with no cropping or distortion.
 - **Identity hierarchy:** `Karthik R V` is primary and visibly dominant; `@KarthikRV1107` sits directly beneath as secondary identification.
 - **Fixed dark surface:** `#181818` canvas, `#1E1E1E` raised surfaces, `#30363D` hairline borders, `#E8E8E8` primary text, `#A0A0A0` secondary text, `#737373` muted text. This charcoal base is preserved in GitHub dark and light themes.
 - **Typography:** JetBrains Mono (SIL OFL 1.1) embedded as offline WOFF data URIs inside data cards and the identity panel so typography is identical in GitHub's image sandbox; monospace fallback stack for badges and diagrams.
@@ -12,7 +12,7 @@
 
 ```
 +------------------------------------------------------------------------+
-|  portrait-animated.svg (320x400) | identity.svg (440x400)               |
+|  portrait-animated.svg (267x400) | identity.svg (440x400)               |
 +------------------------------------------------------------------------+
 |  Activity: stats.svg (760x128)                                          |
 |  Activity: contributions.svg (760x408)                                   |
@@ -42,7 +42,7 @@
 
 ## Implemented Cards
 
-- **`portrait-animated.svg` (960 x 1200, displayed 320 x 400):** Owner's monochrome vector portrait with a reveal animation, using `#181818`, `#505050`, `#A0A0A0` and `#E8E8E8`.
+- **`portrait-animated.svg` (960 x 1440, displayed 267 x 400):** Owner's monochrome vector portrait with a 3-second top-to-bottom reveal animation, preserved at its native 2:3 aspect ratio.
 - **`identity.svg` (440 x 400):** 5-second stepped left-to-right character reveal over five lines (`Karthik R V`, `@KarthikRV1107`, two focus lines and `Ship fast. Build with purpose.`), using per-line `<clipPath>` animations and a `prefers-reduced-motion: reduce` static fallback.
 - **`stats.svg` (760 x 128):** Three-column summary strip — Contributions, Public repos, Active days — separated by vertical hairlines.
 - **`contributions.svg` (760 x 408):** Two-band ASCII calendar (27 week columns per band, 7 rows per band) with month markers and a five-level grayscale legend. Zero-contribution days render as `·` rather than blank cells so the calendar reads as a text art piece.
