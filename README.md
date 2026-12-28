@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/generated/static/portrait-animated.svg" width="267" height="400" alt="Monochrome vector portrait of Karthik R V" /><img src="assets/generated/static/identity.svg" width="440" alt="Karthik R V, @KarthikRV1107 — Full Stack Developer, Cloud & DevOps Enthusiast. Ship fast. Build with purpose." />
+  <img src="assets/generated/static/portrait-animated.svg" width="320" height="400" alt="Monochrome vector portrait of Karthik R V" /><img src="assets/generated/static/identity.svg" width="440" alt="Karthik R V, @KarthikRV1107 — Full Stack Developer, Cloud & DevOps Enthusiast. Ship fast. Build with purpose." />
 </p>
 
 ## Activity

@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import html
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -39,13 +41,39 @@ class ConfigTests(unittest.TestCase):
     def test_portrait_matches_theme(self) -> None:
         theme = generate_static.load_json("theme.json")
         portrait = theme["portrait"]
-        root = ET.parse(ROOT / "assets/generated/static/portrait-animated.svg").getroot()
+        source = (ROOT / portrait["source_path"]).read_text(encoding="utf-8")
+        generated = (ROOT / "assets/generated/static/portrait-animated.svg").read_text(encoding="utf-8")
+        root = ET.fromstring(generated)
         self.assertEqual(root.get("width"), str(portrait["expected_width"]))
         self.assertEqual(root.get("height"), str(portrait["expected_height"]))
-        self.assertEqual(
-            (ROOT / "assets/source/portrait.svg").read_bytes(),
-            (ROOT / "assets/generated/static/portrait-animated.svg").read_bytes(),
-        )
+        self.assertIn('width="' + str(portrait["source_width"]) + '"', source)
+        self.assertIn('height="' + str(portrait["source_height"]) + '"', source)
+        self.assertIn(re.search(r'href="(data:image/[^"]+)"', source).group(1), generated)
+        self.assertIn("<animate", generated)
+
+
+class IdentityTests(unittest.TestCase):
+    def test_identity_clips_cover_text_and_focus_lines_split(self) -> None:
+        svg = (ROOT / "assets/generated/static/identity.svg").read_text(encoding="utf-8")
+        texts = {
+            m.group(1): (int(m.group(2)), m.group(3))
+            for m in re.finditer(r'<text id="([^"]+)"[^>]*font-size="(\d+)"[^>]*>([^<]*)</text>', svg)
+        }
+        clips = {
+            m.group(1): float(m.group(2))
+            for m in re.finditer(
+                r'<clipPath id="clip-([^"]+)"[^>]*><rect x="[^"]+" y="[^"]+" '
+                r'width="[^"]+" height="([^"]+)"',
+                svg,
+            )
+        }
+        self.assertEqual(len(texts), 5)
+        self.assertEqual(len(clips), 5)
+        for line_id, (size, content) in texts.items():
+            self.assertTrue(content.strip(), line_id)
+            self.assertGreaterEqual(clips[line_id], size + 8, line_id)
+        self.assertEqual(texts["line-focus-1"][1], "Full Stack Developer")
+        self.assertEqual(html.unescape(texts["line-focus-2"][1]), "Cloud & DevOps Enthusiast")
 
 
 class GlyphTests(unittest.TestCase):

@@ -18,7 +18,7 @@ scripts/generate_static.py  (+ assets/fonts/JetBrainsMono-*.woff, config/badge_i
         +--> assets/generated/static/badges/<slug>.svg            (34 px tall, 24 badges)
 ```
 
-`assets/source/portrait.svg` is the immutable source portrait provided by the profile owner (960 x 1440, 2:3 aspect). `assets/generated/static/portrait-animated.svg` is that portrait served with its built-in reveal animation, sized to 267 x 400 in the README so the portrait and identity panel share an exact 400 px height without cropping or distorting the portrait.
+`assets/source/portrait.svg` is the immutable source portrait provided by the profile owner (960 x 1440, 2:3 aspect). `scripts/generate_static.py` letterboxes it into `assets/generated/static/portrait-animated.svg` (960 x 1200, 4:5) on the `#181818` card canvas, preserving the original 3-second reveal animation and full uncropped artwork. At `width="320"` in the README it renders 320 x 400 alongside the 440 x 400 identity panel — exactly 760 px wide and 400 px tall, aligned with every card below.
 
 ### 2. Dynamic activity pipeline (daily + on demand)
 

@@ -17,6 +17,7 @@ import argparse
 import base64
 import json
 import math
+import re
 from pathlib import Path
 from typing import Any
 from xml.sax.saxutils import escape, quoteattr
@@ -30,6 +31,7 @@ IDENTITY_DURATION = 5.0
 IDENTITY_ADVANCE = {40: 24.0, 22: 13.2, 18: 10.8}
 CLIP_X = 24
 CLIP_MAX_WIDTH = 408
+CLIP_GEOMETRY = {40: (42, 58), 22: (23, 31), 18: (18, 26)}
 
 
 def load_json(name: str) -> dict[str, Any]:
@@ -99,6 +101,7 @@ def reduced_motion_css(prefix: str) -> str:
 def typing_clip(line_id: str, text: str, y: int, size: int, start: float, end: float) -> str:
     """Build a stepped character-reveal clipPath matching osctoss timing."""
     advance = IDENTITY_ADVANCE[size]
+    y_offset, height = CLIP_GEOMETRY[size]
     count = len(text)
     values = [0] + [round(advance * step, 1) for step in range(1, count + 1)] + [CLIP_MAX_WIDTH, CLIP_MAX_WIDTH]
     key_times = [0] + [round(start + (end - start) * step / count, 6) for step in range(1, count + 1)] + [1]
@@ -106,7 +109,7 @@ def typing_clip(line_id: str, text: str, y: int, size: int, start: float, end: f
     times = ";".join(fmt(t, 6) for t in key_times)
     return (
         f'<clipPath id="clip-{line_id}" clipPathUnits="userSpaceOnUse">'
-        f'<rect x="{CLIP_X}" y="{y - 42}" width="{CLIP_MAX_WIDTH}" height="32">'
+        f'<rect x="{CLIP_X}" y="{y - y_offset}" width="{CLIP_MAX_WIDTH}" height="{height}">'
         f'<animate attributeName="width" begin="0s" dur="{fmt(IDENTITY_DURATION, 0)}s" '
         f'values="{vals}" keyTimes="{times}" calcMode="discrete" repeatCount="1" fill="freeze"/>'
         f"</rect></clipPath>"
@@ -118,7 +121,7 @@ def generate_identity(profile: dict[str, Any], theme: dict[str, Any]) -> str:
     ident = theme["identity"]
     width, height = ident["width_px"], ident["height_px"]
     dark = theme["themes"]["dark"]
-    focus_parts = [part.strip() for part in owner["focus"].split("|")]
+    focus_parts = [part.strip() for part in re.split(r"[|,]", owner["focus"]) if part.strip()]
     while len(focus_parts) < 2:
         focus_parts.append("")
 
@@ -315,6 +318,58 @@ def generate_badges(stack: dict[str, Any], icons: dict[str, Any], theme: dict[st
     return written
 
 
+def generate_portrait(profile: dict[str, Any], theme: dict[str, Any]) -> str:
+    """Letterbox the 2:3 source portrait into the 960x1200 (4:5) header canvas.
+
+    Keeps the full portrait uncropped and undistorted while matching the 400 px
+    height of the adjacent 440x400 identity card at width 320 px (320 + 440 = 760).
+    """
+    portrait = theme["portrait"]
+    source_path = ROOT / portrait["source_path"]
+    source = source_path.read_text(encoding="utf-8")
+
+    data_uri = re.search(r'href="(data:image/[^"]+)"', source)
+    animate = re.search(
+        r'<clipPath id="r">.*?<animate attributeName="height" values="([^"]+)"'
+        r' dur="([^"]+)" calcMode="([^"]+)" fill="([^"]+)"',
+        source,
+        re.DOTALL,
+    )
+    metadata = re.search(r"<metadata>.*?</metadata>", source, re.DOTALL)
+    if not data_uri or not animate:
+        raise ValueError("source portrait is missing embedded image data or reveal animation")
+
+    canvas_w, canvas_h = portrait["expected_width"], portrait["expected_height"]
+    source_w, source_h = portrait["source_width"], portrait["source_height"]
+    scale = canvas_h / source_h
+    img_w, img_h = round(source_w * scale, 2), float(canvas_h)
+    img_x = round((canvas_w - img_w) / 2, 2)
+    rx = round(18 * scale, 2)
+    values = ";".join(fmt(float(v) * scale, 2) for v in animate.group(1).split(";"))
+    duration, calc_mode, fill = animate.group(2), animate.group(3), animate.group(4)
+    title = f"{profile['owner']['primary_name']}, monochrome illustrated portrait"
+
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:c2pa="http://c2pa.org/manifest" '
+        f'width="{canvas_w}" height="{canvas_h}" viewBox="0 0 {canvas_w} {canvas_h}" '
+        f'role="img" aria-label={quoteattr(title)}>'
+        f"<title>{escape(title)}</title>"
+        f"<desc>Monochrome illustrated portrait of {escape(profile['owner']['primary_name'])} "
+        f"with a {duration} top-to-bottom reveal animation, centered at its native aspect ratio.</desc>"
+        f'<defs><clipPath id="c"><rect x="{fmt(img_x)}" y="0" width="{fmt(img_w)}" '
+        f'height="{fmt(img_h)}" rx="{fmt(rx)}"/></clipPath>'
+        f'<clipPath id="r"><rect x="{fmt(img_x)}" y="0" width="{fmt(img_w)}" height="{fmt(img_h)}">'
+        f'<animate attributeName="height" values="{values}" dur="{duration}" '
+        f'calcMode="{calc_mode}" fill="{fill}"/></rect></clipPath></defs>'
+        f'<rect x="0" y="0" width="{canvas_w}" height="{canvas_h}" fill="{theme["themes"]["dark"]["canvas"]}"/>'
+        f'<g clip-path="url(#c)"><rect x="{fmt(img_x)}" y="0" width="{fmt(img_w)}" height="{fmt(img_h)}" '
+        f'fill="#0d1117"/><image x="{fmt(img_x)}" y="0" width="{fmt(img_w)}" height="{fmt(img_h)}" '
+        f'clip-path="url(#r)" href="{data_uri.group(1)}"/></g>'
+        + (metadata.group(0) if metadata else "")
+        + "</svg>\n"
+    )
+
+
 def main() -> None:
     global ROOT, CONFIG, STATIC
     parser = argparse.ArgumentParser(description=__doc__)
@@ -332,6 +387,7 @@ def main() -> None:
     icons = load_json("badge_icons.json")
 
     outputs = [
+        (STATIC / "portrait-animated.svg", generate_portrait(profile, theme)),
         (STATIC / "identity.svg", generate_identity(profile, theme)),
         (STATIC / "engineering-philosophy.svg", generate_philosophy(diagrams, theme)),
         (STATIC / "profile-architecture.svg", generate_architecture(diagrams, theme)),
